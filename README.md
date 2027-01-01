@@ -22,7 +22,7 @@ All built-in commands and sample outputs are simulated, including the xterm.js p
 
 ## Optional services
 
-Guest mode works without environment settings. To enable sign-in set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (publishable client key only) before building. Enable email and configure the Google and GitHub OAuth providers in Supabase. Register provider callbacks as shown in the Supabase dashboard and set the application site and redirect URLs to the deployed origin. Rebuild. Never put a service role or OAuth secret into frontend variables. Sign-in does not upload personal study data.
+Guest mode works without environment settings. To enable sign-in set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (publishable client key only) before building. Set VITE_AUTH_PROVIDERS=google,github only after enabling both providers (or list just the one enabled). Enable email and configure the Google and GitHub OAuth providers in Supabase. Register provider callbacks as shown in the Supabase dashboard and set the application site and redirect URLs to the deployed origin. Rebuild. Never put a service role or OAuth secret into frontend variables. Sign-in does not upload personal study data.
 
 The coach uses window.LanguageModel if the browser and device support it and the user chooses to invoke it. A model download may be required. Otherwise the course reference is accessible without a model. Do not paste sensitive information. There is no paid AI service configured.
 
