@@ -21,6 +21,32 @@ const dot=(n:number)=>String(n).padStart(2,'0')
 const linux='https://bellard.org/jslinux/vm.html?cpu=x86_64&mem=256&url=alpine-x86_64.cfg'
 const Monaco=React.lazy(()=>import('./editor'))
 function saveText(text:string,file:string){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function Account({user}:{user:string}){
+const [register,mode]=state(false),[busy,wait]=state(false),[message,note]=state('')
+const providers=(['google','github'] as const).filter(provider=>(env.VITE_AUTH_PROVIDERS||'').split(',').includes(provider))
+const redirectTo=window.location.origin+'/'
+if(!auth)return <p>Guest mode is active. Account sign-in has not been connected.</p>
+if(user)return <><button onClick={async()=>{const {error}=await auth.auth.signOut({scope:'local'});if(error)note(error.message)}}>Sign out on this device</button><p role="status">{message}</p></>
+return <>
+<p>You can continue as a guest. Use a personal device for account access.</p>
+<div className="wrap">{providers.map(provider=><button key={provider} disabled={busy} onClick={async()=>{const {error}=await auth.auth.signInWithOAuth({provider,options:{redirectTo}});if(error)note(error.message)}}>Continue with {provider==='github'?'GitHub':'Google'}</button>)}</div>
+<form onSubmit={async e=>{
+ e.preventDefault()
+ if(busy)return
+ const form=e.currentTarget,f=new FormData(form),credentials={email:String(f.get('email')).trim(),password:String(f.get('password'))}
+ wait(true);note('')
+ try{
+ const result=register?await auth.auth.signUp({...credentials,options:{emailRedirectTo:redirectTo}}):await auth.auth.signInWithPassword(credentials)
+ if(result.error)note(result.error.message)
+ else {form.reset();note(result.data.session?'Signed in.':'Check your email for a confirmation link if registration is available.')}
+ }catch{note('Could not connect to the sign-in service. Try again later.')}finally{wait(false)}
+}}>
+<input name="email" type="email" autoComplete="email" required aria-label="Email" placeholder="Email"/>
+<input name="password" type="password" autoComplete={register?'new-password':'current-password'} required minLength={register?8:1} aria-label="Password" placeholder={register?'At least 8 characters':'Password'}/>
+<button className="primary" disabled={busy}>{busy?'Please wait…':register?'Create account':'Sign in'}</button>
+</form>
+<button className="link" disabled={busy} onClick={()=>{mode(!register);note('')}}>{register?'Already registered? Sign in':'New here? Register by email'}</button>
+<p role="status">{message}</p></>}
 function App(){
 const [d,set]=state<any>(initial),[page,P]=state(0),[i,I]=state(initial().last??3),[query,Q]=state(''),[menu,M]=state(false),[user,U]=state(''),[info,F]=state('')
 const update=(o:any)=>set((old:any)=>({...old,...o}))
@@ -72,10 +98,10 @@ return <>{title(all[page],['','Complete the 19 tool modules, then rehearse a pro
 {page===11&&<section className="resume">{['Name and target role','Contact and portfolio','Professional summary','Skills','Experience and measurable results','Projects and responsibilities','Education and certifications'].map((x,j)=><div key={j}><h3>{x}</h3><textarea value={d['cv'+j]||''} onChange={e=>update({['cv'+j]:e.target.value})} placeholder={j===4?'Action → tool → verified impact':x}/><p className="print">{d['cv'+j]}</p></div>)}<button className="primary" onClick={()=>window.print()}>Print / Save PDF</button></section>}
 {page===12&&<section><h2>{total} / 266 practice steps</h2>{bar(total,266)}<p>{reviewed} interview prompts reviewed · {d.score??'—'} / 10 last mock test · {d.release||0} / 11 release decisions</p>{tools(path)}</section>}
 {page===13&&<section>{!path.some(j=>d['book'+j]||d['notes'+j])&&!Object.keys(d).some(k=>(k.startsWith('pin')||k.startsWith('draft'))&&d[k])&&<p>Save a course or question to find it here.</p>}{tools(path.filter(j=>d['book'+j]||d['notes'+j]))}{Object.keys(d).filter(k=>(k.startsWith('pin')||k.startsWith('draft'))&&d[k]).map(k=>k.replace(/^(pin|draft)/,'')).filter((v,j,a)=>a.indexOf(v)===j).map(k=>{let [j,n]=k.split('-').map(Number);return <button className="listrow" key={k} onClick={()=>nav(8,j,n)}>{names[j]} · {question(j,n)[0]}</button>})}</section>}
-{page===14&&<><section><h2>Preferences</h2><div className="wrap"><button onClick={()=>update({te:!te})}><Languages/>{te?'English only':'Add Telugu summaries'}</button><button onClick={()=>update({dark:!d.dark})}><Moon/>Toggle theme</button></div><p>Progress, interview drafts, notes and resume data stay in this browser, including when you sign in. Use a personal device.</p><button onClick={()=>saveText(JSON.stringify(d),'msk-backup.json')}><Download/>Export local data</button></section><section><h2>{user||'Guest workspace'}</h2>{!auth?<p>Guest access is active. Google, GitHub and email sign-in need a Supabase project connected by the site owner.</p>:user?<button onClick={()=>auth.auth.signOut()}>Sign out</button>:<><div className="wrap">{(['google','github'] as const).map(provider=><button key={provider} onClick={()=>auth.auth.signInWithOAuth({provider})}>{provider}</button>)}</div><form onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const {error}=await auth[(e.nativeEvent as SubmitEvent).submitter?.id==='join'?'signUp':'signInWithPassword']({email:String(f.get('email')),password:String(f.get('password'))});F(error?.message||'Check your email if confirmation is required.')}}><input name="email" type="email" required placeholder="Email"/><input name="password" type="password" required minLength={8} placeholder="Password"/><button>Sign in</button><button id="join">Register</button></form>{info}</>}</section></>}
+{page===14&&<><section><h2>Preferences</h2><div className="wrap"><button onClick={()=>update({te:!te})}><Languages/>{te?'English only':'Add Telugu summaries'}</button><button onClick={()=>update({dark:!d.dark})}><Moon/>Toggle theme</button></div><p>Progress, interview drafts, notes and resume data stay in this browser, including when you sign in. Use a personal device.</p><button onClick={()=>saveText(JSON.stringify(d),'msk-backup.json')}><Download/>Export local data</button></section><section><h2>{user||'Guest workspace'}</h2><Account user={user}/></section></>}
 </>}
 return <><div className={'rail '+(menu?'show':'')}><div className="brand"><span><Layers/></span>MSK's DevOps Flow<button className="mobile" onClick={()=>M(false)}><X/></button></div>{all.map((a,k)=><React.Fragment key={a}>{[0,5,8,12].includes(k)&&<b className="label">{({0:'Workspace',5:'Apply',8:'Career',12:'Personal'})[k]}</b>}<button className={page===k?'active':''} onClick={()=>go(k)}>{React.createElement(icons[k])}{a}</button></React.Fragment>)}<small className="version">VERSION 2.0</small></div>
-<main><header><button className="mobile" onClick={()=>M(true)}><Menu/></button><label><Search/><input placeholder="Search courses and commands" value={query} onChange={e=>Q(e.target.value)}/>{query&&<button onClick={()=>Q('')}><X/></button>}</label><button onClick={()=>update({te:!te})} title="Toggle Telugu summaries"><Languages/>{te?'తెలుగు':'EN'}</button><button aria-label="Theme" onClick={()=>update({dark:!d.dark})}>{d.dark?<Sun/>:<Moon/>}</button><button className="avatar" onClick={()=>go(14)}>{user?user[0].toUpperCase():'G'}</button></header><div className="body">{content()}</div></main></>}
+<main><header><button className="mobile" onClick={()=>M(true)}><Menu/></button><label><Search/><input placeholder="Search courses and commands" value={query} onChange={e=>Q(e.target.value)}/>{query&&<button onClick={()=>Q('')}><X/></button>}</label><button onClick={()=>update({te:!te})} title="Toggle Telugu summaries"><Languages/>{te?'తెలుగు':'EN'}</button><button aria-label="Theme" onClick={()=>update({dark:!d.dark})}>{d.dark?<Sun/>:<Moon/>}</button><button aria-label="Account settings" title="Account settings" className="avatar" onClick={()=>go(14)}>{user?user[0].toUpperCase():'G'}</button></header><div className="body">{content()}</div></main></>}
 function Lab({i,d,touch,incident,go}){
 const [solo,S]=state(false),[v,V]=state(''),[error,E]=state(''),[hint,H]=state(false),[root,R]=state('')
 const key=(incident?'case':solo?'solo':'lab')+i,n=d[key]||0,s=study[i],steps=incident?Array.from({length:4},(_,j)=>[j,['Inspect the symptom','Confirm the cause','Apply the correction','Verify the result'][j],s[3],s[4+2*j],s[5+2*j],j===3?s[12]:'Inspect the output before continuing.']):labs[i],row=steps[n]
