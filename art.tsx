@@ -1,0 +1,6 @@
+import React from 'react'
+export function Art(){return <svg viewBox="0 0 360 198" aria-hidden className="art">
+<defs><pattern id="grid" width="52" height="30" patternUnits="userSpaceOnUse"><path d="M0 15L26 0 52 15 26 30Z" fill="none" stroke="#90c5ff" opacity=".18"/></pattern><linearGradient id="top" x2="1" y2="1"><stop stopColor="#c2f5ff"/><stop offset="1" stopColor="#528cff"/></linearGradient></defs>
+<rect width="360" height="198" fill="url(#grid)"/>
+<path d="M4 142L76 101 147 142 279 66 356 111M105 196L242 117 328 167" fill="none" stroke="#64e3ff" strokeWidth="2" strokeDasharray="5 5"/>
+{[[75,86,1],[277,61,2],[272,151,1],[170,124,3]].map(([x,y,n])=><g key={x} transform={'translate('+x+' '+y+')'}>{Array.from({length:n},(_,j)=><g key={j} transform={'translate(0 '+(-23*j)+')'}><path fill="#1733b3" stroke="#547fff" d="M-42 0L0 23 42 0V19L0 43 -42 19Z"/><path d="M0 23L42 0V19L0 43Z" fill="#10237b"/><path fill="url(#top)" stroke="#b7efff" d="M-42 0L0 -23 42 0 0 23Z"/><path d="M-34 13l12 7" stroke="#8effdd" strokeWidth="3"/><path d="M9 28l25 -14" stroke="#3874df" strokeWidth="3"/></g>)}<path d="M-15 0L0 -8 15 0 0 8Z" transform={'translate(0 '+(-23*(n-1))+')'} fill="#2459d7"/></g>)}</svg>}
