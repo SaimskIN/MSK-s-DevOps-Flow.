@@ -1,4 +1,5 @@
 import express from "express";
+import { mountFrontend } from "./frontend.js";
 import cookieParser from "cookie-parser";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
@@ -7,7 +8,8 @@ import { z } from "zod";
 import { randomBytes, createHash } from "node:crypto";
 import { db } from "./db.js";
 const app = express(),
-  { APP_URL, JWT_SECRET, NODE_ENV } = process.env,
+  { JWT_SECRET, NODE_ENV, RENDER_EXTERNAL_URL } = process.env,
+  APP_URL = process.env.APP_URL || RENDER_EXTERNAL_URL,
   prod = NODE_ENV === "production";
 if (!APP_URL || JWT_SECRET?.length < 32 || !JWT_SECRET)
   throw Error("Set APP_URL and a random JWT_SECRET (32+ characters)");
@@ -18,12 +20,15 @@ if (
       !process.env.RESET_WEBHOOK.startsWith("https://")))
 )
   throw Error("HTTPS required");
+const origins = new Set([APP_URL]);
+if (prod && RENDER_EXTERNAL_URL?.startsWith("https://")) origins.add(RENDER_EXTERNAL_URL);
 app.set("trust proxy", 1);
+if (prod) mountFrontend(app);
 app.use(express.json({ limit: "64kb" }), cookieParser(), (req, res, next) => {
   res.set("Cache-Control", "no-store");
   if (
     req.method !== "GET" &&
-    (req.headers.origin !== APP_URL || !req.is("application/json"))
+    (!origins.has(req.headers.origin) || !req.is("application/json"))
   )
     return res.sendStatus(403);
   next();
