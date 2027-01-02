@@ -1,0 +1,193 @@
+.practicePage {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 28px 70px;
+}
+.practiceNav,
+.ticketHead,
+.pfilter,
+.pick,
+.ticket b,
+.console form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.practiceNav,
+.ticketHead {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.practiceNav {
+  padding: 22px 0;
+  border-bottom: 1px solid #dfe3f0;
+}
+.practiceNav .brand {
+  color: #151f39;
+  padding: 0;
+}
+.practice small {
+  color: #5447d9;
+}
+.practice h1 {
+  margin-bottom: 10px;
+}
+.practice p {
+  max-width: 750px;
+}
+.pfilter {
+  margin: 22px 0 12px;
+  flex-wrap: wrap;
+}
+.pfilter button {
+  margin: 0;
+}
+.pick {
+  display: grid;
+  grid-template-columns: 230px 1fr auto;
+}
+.pick input:not([type="radio"], [type="checkbox"]),
+.pick select {
+  margin: 0;
+}
+.ticketList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: 18px;
+}
+.ticket {
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.15s,
+    border-color 0.15s;
+}
+.ticket:hover {
+  transform: translateY(-3px);
+  border-color: #827df8;
+}
+.ticket h2 {
+  margin: 18px 0 0;
+  font-size: 21px;
+}
+.ticket p {
+  font-size: 15px;
+  font-weight: 400;
+  flex: 1;
+}
+.ticket b {
+  color: #5145d6;
+  font-size: 14px;
+}
+.badge {
+  background: #eeeefa;
+  color: #4a419b;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+.P1 {
+  color: #ae3033;
+  background: #ffe5e3;
+}
+.P2 {
+  color: #925219;
+  background: #fff1ce;
+}
+.ticketHead {
+  margin: 30px 0 14px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 18px;
+  margin: 24px 0;
+  align-items: start;
+}
+.console {
+  background: #101b30;
+  border-radius: 14px;
+  color: #dbeafe;
+  min-width: 0;
+  overflow: hidden;
+}
+.console .terminal {
+  margin: 0;
+  height: 330px;
+}
+.console form {
+  padding: 12px 14px;
+  border-top: 1px solid #354361;
+}
+.console form input:not([type="radio"], [type="checkbox"]) {
+  background: transparent;
+  color: white;
+  margin: 0;
+  padding: 9px 2px;
+  border: none;
+  font: 14px monospace;
+}
+.console form span {
+  color: #73ffca;
+  font-family: monospace;
+}
+.goals h3 {
+  margin-top: 0;
+}
+.goals button {
+  margin: 4px 8px 4px 0;
+}
+.goals .complete {
+  color: #00846f;
+}
+.resolution {
+  border-left: 5px solid #00846f;
+  margin-bottom: 15px;
+}
+.practice details button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .workbench,
+  .pick {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .practicePage {
+    padding: 0 14px 48px;
+  }
+  .pfilter {
+    gap: 6px;
+  }
+  .pfilter button {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .console .terminal {
+    height: 265px;
+  }
+  .practiceNav .brand {
+    font-size: 17px;
+  }
+  .practiceNav a {
+    font-size: 14px;
+  }
+  .practiceNav {
+    margin-bottom: 18px;
+  }
+  .practice small {
+    letter-spacing: 0.7px;
+  }
+}
+.console form button {
+  white-space: nowrap;
+  flex: none;
+}
+.console form input {
+  min-width: 0;
+  flex: 1;
+}

@@ -79,6 +79,9 @@ export function Auth() {
         <p>
           40 days of hands-on labs, production incidents and interview practice.
         </p>
+        <Link className="btn" to="/practice">
+          Practise without signing in →
+        </Link>
       </div>
       <form key={mode} onSubmit={submit} className="panel grid gap-4">
         <h2>{labels[mode]}</h2>

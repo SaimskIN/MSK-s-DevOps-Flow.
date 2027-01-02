@@ -33,10 +33,12 @@ const Lab = React.lazy(() => import("./Lab").then((m) => ({ default: m.Lab })));
 import { Quiz, Cards } from "./Review";
 import { Interview } from "./Interview";
 import "./style.css";
+const Practice = React.lazy(() => import("./Practice"));
 const nav = [
   ["", "Overview", LayoutDashboard],
   ["roadmap", "Roadmap", Map],
   ["tools", "Tool library", Blocks],
+  ["practice", "Practice lab", TerminalSquare],
   ["flashcards", "Flashcards", Layers],
   ["interviews", "Interviews", MessagesSquare],
   ["capstones", "Capstones", FolderGit2],
@@ -111,6 +113,11 @@ function Dashboard({ user }) {
         </div>
         <Stack />
       </div>
+      <Link to="/practice" className="row my-4">
+        <TerminalSquare />
+        <strong>Practise independently · 19 incidents and 40 tasks</strong>
+        <ArrowRight />
+      </Link>
       <div className="stats">
         {[
           [
@@ -178,6 +185,22 @@ function App() {
     O(false);
     window.scrollTo(0, 0);
   }, [pathname]);
+  if (pathname === "/practice" || pathname.startsWith("/practice/"))
+    return (
+      <div className="practicePage">
+        <div className="practiceNav">
+          <Link className="brand" to="/">
+            <Command /> DevOps Path
+          </Link>
+          <Link to="/">{user ? "Dashboard" : "Sign in"} →</Link>
+        </div>
+        <React.Suspense fallback={<p>Opening practice lab…</p>}>
+          <Routes key={pathname}>
+            <Route path="/practice/:slug?" element={<Practice />} />
+          </Routes>
+        </React.Suspense>
+      </div>
+    );
   if (user === undefined)
     return <div className="p-8">Opening DevOps Path…</div>;
   if (!user || pathname === "/reset") return <Auth />;
@@ -196,8 +219,8 @@ function App() {
         </div>
         {nav.map(([slug, label, Icon], i) => (
           <React.Fragment key={slug}>
-            {[0, 3, 6].includes(i) && (
-              <small>{{ 0: "LEARN", 3: "PRACTICE", 6: "REFERENCE" }[i]}</small>
+            {[0, 3, 7].includes(i) && (
+              <small>{{ 0: "LEARN", 3: "PRACTICE", 7: "REFERENCE" }[i]}</small>
             )}
             <NavLink to={"/" + slug}>
               <Icon size={19} />

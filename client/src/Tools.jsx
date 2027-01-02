@@ -12,6 +12,9 @@ export function Tools({ mode = "tools" }) {
         <Link to="/tools">← All tools</Link>
         <h1>{t.name}</h1>
         <section className="panel">
+          <Link className="btn" to={"/practice?tool=" + t.id}>
+            Practise {t.name} independently →
+          </Link>
           <MD>{t.body}</MD>
           <div className="flex flex-wrap gap-2">
             {t.labs.map((n) => (
