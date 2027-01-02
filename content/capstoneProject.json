@@ -1,0 +1,26 @@
+[
+{"id":1,"title":"GitHub Actions → Terraform → AKS","steps":[
+"Create a Node HTTP app with GET /health returning 200. Add a failing-path test and run npm test. Record the commit SHA.",
+"Create a Dockerfile using a pinned Node base, npm ci and USER node. Build docker build -t path:v1 . and verify the endpoint through a local port mapping.",
+"Sketch a resource group, VNet, managed identity, AKS node pool and registry in Terraform using azurerm resources. Run terraform fmt, terraform init -backend=false and terraform validate locally. Never apply the cloud plan.",
+"Write a Deployment with two replicas and a readiness probe on /health. Add a ClusterIP Service with matching selectors. Use kind create cluster --name path followed by kind load docker-image path:v1 --name path.",
+"Create .github/workflows/release.yml with checkout, test, build and manifest validation jobs. Use needs to block deployment on failure. In a disposable local runner use kubectl apply -f k8s/ against kind. Keep the cloud job disabled.",
+"Document the AKS handoff using a federated identity, environment approval, az aks get-credentials and an immutable image digest. Include a least-privilege access diagram.",
+"Run kubectl rollout status deployment/web and kubectl port-forward service/web 8080:80. Smoke-test /health, deploy a bad tag, undo the rollout and save the evidence. Remove the lab with kind delete cluster --name path."]},
+{"id":2,"title":"EKS delivery with Helm, Prometheus and Grafana","steps":[
+"Diagram two availability zones, private EKS nodes, IAM workload roles and ingress. List the control plane, NAT, load balancer and disk costs. Use kind create cluster --name metrics as a free local stand-in.",
+"Create a chart with helm create web. Set replicaCount to 2 and expose a ClusterIP Service. Run helm lint web and helm template shop web to inspect selectors.",
+"Run helm upgrade --install shop ./web --wait. Check kubectl get pods and kubectl get endpoints. Document how an authorized EKS context would be selected with aws eks update-kubeconfig.",
+"Add the chart repository with helm repo add prometheus-community https://prometheus-community.github.io/helm-charts and run helm repo update. Install helm install obs prometheus-community/kube-prometheus-stack -n monitoring --create-namespace on a local cluster with sufficient memory.",
+"Use kubectl -n monitoring get svc to find Grafana and Prometheus. Port-forward each to localhost. Query up in Prometheus and graph kube_deployment_status_replicas_available in Grafana.",
+"Scale the shop deployment down locally. Capture the replica drop, restore via Helm upgrade and verify recovery. Export the dashboard JSON and a short response runbook.",
+"Record chart versions, release history and a rollback command. Delete the disposable environment with kind delete cluster --name metrics."]},
+{"id":3,"title":"Multi-cloud configuration with Terraform, Ansible and Vault","steps":[
+"Draw non-overlapping AWS VPC and Azure VNet ranges. Define provider aliases and separate Terraform roots for each cloud. Map subnet and host outputs to a shared inventory format.",
+"Write aws_instance and azurerm_linux_virtual_machine module interfaces. Use mocked providers in .tftest.hcl, assert subnet membership and run terraform init -backend=false then terraform test with mock providers only. Do not supply cloud credentials.",
+"Create a local inventory with two aliases, aws_demo and azure_demo, both using ansible_connection=local. Give each a separate lab directory under /tmp.",
+"Write a playbook to create each lab directory and template a non-secret service configuration. Run ansible-playbook -i inventory site.yml --check, apply locally twice and verify changed=0 on the second run.",
+"Run vault server -dev on loopback in an isolated lab. Set VAULT_ADDR to http://127.0.0.1:8200 in a second shell and authenticate locally. Use dummy values only. Write vault kv put secret/demo value=sample.",
+"Write a policy granting read on secret/data/demo only. Issue a short-lived test token with that policy. Confirm it can read the demo path and is denied another path. Use no_log for any secret-consuming Ansible task.",
+"Rotate the fake value, revoke the limited token and show the denied retry. Record redacted evidence. Stop the development server, remove test files and clear shell variables. Explain production HA and audit requirements."]}
+]

@@ -1,0 +1,1726 @@
+[
+  {
+    "id": 1,
+    "dayId": 1,
+    "scenario": "Permission denied when launching the release script. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Grant only the owner execution and verify the mount permits execution",
+        "evidence.log": "",
+        "deploy.sh": "#!/bin/sh\necho ready"
+      },
+      "services": {
+        "Linux": "Permission denied when launching the release script"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for linux permissions",
+        "command": "ls -l deploy.sh",
+        "output": "-rw-r----- deploy.sh",
+        "key": "evidence"
+      },
+      {
+        "task": "Grant only the owner execution and verify the mount permits execution",
+        "command": "chmod u+x deploy.sh",
+        "output": "Runbook action recorded. Execution requires the execute bit and traversal rights on parent directories",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 -rwxr----- deploy.sh",
+        "command": "ls -l deploy.sh",
+        "output": "-rwxr----- deploy.sh",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 2,
+    "dayId": 2,
+    "scenario": "The application stops writing audit logs. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Locate growth, rotate logs and check for deleted open files",
+        "evidence.log": ""
+      },
+      "services": {
+        "Linux": "The application stops writing audit logs"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for processes and disk pressure",
+        "command": "df -h /var",
+        "output": "/var 98% used",
+        "key": "evidence"
+      },
+      {
+        "task": "Locate growth, rotate logs and check for deleted open files",
+        "command": "du -sh /var/log",
+        "output": "Runbook action recorded. A full filesystem blocks writes even when CPU is idle",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 45% inodes used",
+        "command": "df -i /var",
+        "output": "45% inodes used",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 3,
+    "dayId": 3,
+    "scenario": "DNS resolves but requests time out. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Inspect connection timing, routes and firewall rules before changing DNS",
+        "evidence.log": ""
+      },
+      "services": {
+        "Linux": "DNS resolves but requests time out"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for dns and tcp reachability",
+        "command": "getent hosts api.internal",
+        "output": "10.0.0.8 api.internal",
+        "key": "evidence"
+      },
+      {
+        "task": "Inspect connection timing, routes and firewall rules before changing DNS",
+        "command": "curl -Iv https://api.internal",
+        "output": "Runbook action recorded. Name resolution and transport connectivity are independent checks",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 HTTP 200 after the lab route was restored",
+        "command": "curl --connect-timeout 3 -I https://api.internal",
+        "output": "HTTP 200 after the lab route was restored",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 4,
+    "dayId": 4,
+    "scenario": "A fix is missing from the staged diff. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Stage the intended file and inspect git diff --cached",
+        "evidence.log": ""
+      },
+      "services": {
+        "Git": "A fix is missing from the staged diff"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for git snapshots",
+        "command": "git status --short",
+        "output": " M app.py",
+        "key": "evidence"
+      },
+      {
+        "task": "Stage the intended file and inspect git diff --cached",
+        "command": "git add app.py",
+        "output": "Runbook action recorded. The index selects the exact changes included in the next commit",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 app.py 1 insertion",
+        "command": "git diff --cached --stat",
+        "output": "app.py 1 insertion",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 5,
+    "dayId": 5,
+    "scenario": "A failed build reports success. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Propagate a failed pipeline stage and handle nonzero exit codes",
+        "evidence.log": ""
+      },
+      "services": {
+        "Bash": "A failed build reports success"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for bash failure handling",
+        "command": "cat deploy.sh",
+        "output": "build \u23ae tee build.log",
+        "key": "evidence"
+      },
+      {
+        "task": "Propagate a failed pipeline stage and handle nonzero exit codes",
+        "command": "set -o pipefail",
+        "output": "Runbook action recorded. A pipeline normally reports the final command status",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 pipeline status 1",
+        "command": "false | tee /dev/null",
+        "output": "pipeline status 1",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 6,
+    "dayId": 6,
+    "scenario": "A scheduled inventory job cannot import requests. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Use the same virtual environment for installation and execution",
+        "evidence.log": ""
+      },
+      "services": {
+        "Python": "A scheduled inventory job cannot import requests"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for python automation",
+        "command": "python -m pip check",
+        "output": "requests missing",
+        "key": "evidence"
+      },
+      {
+        "task": "Use the same virtual environment for installation and execution",
+        "command": "python -m pip install -r requirements.txt",
+        "output": "Runbook action recorded. An isolated environment keeps dependencies separate from system packages",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 No broken requirements found",
+        "command": "python -m pip check",
+        "output": "No broken requirements found",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 7,
+    "dayId": 7,
+    "scenario": "Inventory generation returned malformed JSON. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Reject invalid records, report the failing field and preserve the previous inventory",
+        "evidence.log": ""
+      },
+      "services": {
+        "Python": "Inventory generation returned malformed JSON"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for parsing service inventory",
+        "command": "python -m json.tool hosts.json",
+        "output": "Expecting value at line 2",
+        "key": "evidence"
+      },
+      {
+        "task": "Reject invalid records, report the failing field and preserve the previous inventory",
+        "command": "python validate.py --dry-run",
+        "output": "Runbook action recorded. Structured input must be validated before automation mutates hosts",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 Rejected line 2. Last valid inventory retained.",
+        "command": "cat validation.log",
+        "output": "Rejected line 2. Last valid inventory retained.",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 8,
+    "dayId": 8,
+    "scenario": "A merged release breaks checkout. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Review the inverse patch and run regression tests before promoting",
+        "evidence.log": ""
+      },
+      "services": {
+        "Git": "A merged release breaks checkout"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for safe rollback on a shared branch",
+        "command": "git log --oneline",
+        "output": "a18bc52 faulty release",
+        "key": "evidence"
+      },
+      {
+        "task": "Review the inverse patch and run regression tests before promoting",
+        "command": "git revert --no-edit a18bc52",
+        "output": "Runbook action recorded. Revert records an inverse change while preserving shared history",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 f91ac12 Revert faulty release",
+        "command": "git log -2 --oneline",
+        "output": "f91ac12 Revert faulty release",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 9,
+    "dayId": 9,
+    "scenario": "A new site has no tagged build. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Build from a small context and identify the artifact with a unique tag",
+        "evidence.log": ""
+      },
+      "services": {
+        "Docker": "A new site has no tagged build"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for docker image layers",
+        "command": "cat Dockerfile",
+        "output": "FROM nginx:alpine",
+        "key": "evidence"
+      },
+      {
+        "task": "Build from a small context and identify the artifact with a unique tag",
+        "command": "docker build -t web:v1 .",
+        "output": "Runbook action recorded. An image combines cached filesystem layers with runtime metadata",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 Id sha256:83ab\u2026",
+        "command": "docker image inspect web:v1",
+        "output": "Id sha256:83ab\u2026",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 10,
+    "dayId": 10,
+    "scenario": "The site responds but the health probe fails. Use a disposable replica of the failing service.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Verify the correct endpoint and recreate the container with a matching probe",
+        "Dockerfile": "FROM nginx:alpine\nHEALTHCHECK CMD wget -qO- http://localhost/bad",
+        "evidence.log": ""
+      },
+      "services": {
+        "Docker": "The site responds but the health probe fails"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Build web:v1 from the local Dockerfile",
+        "command": "docker build -t web:v1 .",
+        "output": "Tagged web:v1",
+        "key": "image"
+      },
+      {
+        "task": "Publish host port 8080 to nginx port 80",
+        "command": "docker run -d --name web -p 8080:80 web:v1",
+        "output": "web started",
+        "key": "running"
+      },
+      {
+        "task": "Read probe logs",
+        "command": "docker logs web",
+        "output": "probe /bad returned 404",
+        "key": "evidence"
+      },
+      {
+        "task": "Test the root URL inside web",
+        "command": "docker exec web wget -qO- http://localhost/",
+        "output": "200 OK",
+        "key": "tested"
+      },
+      {
+        "task": "Replace /bad with / in the Dockerfile health check",
+        "command": "sed -i 's|/bad|/|g' Dockerfile",
+        "output": "Dockerfile updated",
+        "key": "patched"
+      },
+      {
+        "task": "Rebuild web:v1",
+        "command": "docker build -t web:v1 .",
+        "output": "Updated web:v1",
+        "key": "rebuilt"
+      },
+      {
+        "task": "Remove the old lab container",
+        "command": "docker rm -f web",
+        "output": "web",
+        "key": "removed"
+      },
+      {
+        "task": "Recreate with the previous mapping",
+        "command": "docker run -d --name web -p 8080:80 web:v1",
+        "output": "web started",
+        "key": "recreated"
+      },
+      {
+        "task": "Verify probe health",
+        "command": "docker inspect web",
+        "output": "healthy",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 11,
+    "dayId": 11,
+    "scenario": "A disposable database loses records after recreation. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Mount the named volume at the data directory and test restore separately",
+        "evidence.log": ""
+      },
+      "services": {
+        "Docker": "A disposable database loses records after recreation"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for persistent docker volumes",
+        "command": "docker inspect db",
+        "output": "Mounts empty",
+        "key": "evidence"
+      },
+      {
+        "task": "Mount the named volume at the data directory and test restore separately",
+        "command": "docker volume create pgdata",
+        "output": "Runbook action recorded. Container writable layers disappear on replacement",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 Driver local, name pgdata",
+        "command": "docker volume inspect pgdata",
+        "output": "Driver local, name pgdata",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 12,
+    "dayId": 12,
+    "scenario": "API cannot reach the database service. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Use the service name and internal port for container traffic",
+        "evidence.log": ""
+      },
+      "services": {
+        "Docker Compose": "API cannot reach the database service"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for compose service discovery",
+        "command": "docker compose config",
+        "output": "DB_HOST=localhost",
+        "key": "evidence"
+      },
+      {
+        "task": "Use the service name and internal port for container traffic",
+        "command": "docker compose exec api getent hosts db",
+        "output": "Runbook action recorded. Each service has its own loopback interface on a Compose network",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 172.18.0.3 db",
+        "command": "docker compose exec api getent hosts db",
+        "output": "172.18.0.3 db",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 13,
+    "dayId": 13,
+    "scenario": "API exits during cold start. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Gate startup on a database health check and add retry backoff",
+        "evidence.log": ""
+      },
+      "services": {
+        "Docker Compose": "API exits during cold start"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for compose startup order",
+        "command": "docker compose ps",
+        "output": "db starting, api exited",
+        "key": "evidence"
+      },
+      {
+        "task": "Gate startup on a database health check and add retry backoff",
+        "command": "docker compose logs db",
+        "output": "Runbook action recorded. Process startup does not guarantee application readiness",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 db healthy, api running after the lab retry",
+        "command": "docker compose ps",
+        "output": "db healthy, api running after the lab retry",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 14,
+    "dayId": 14,
+    "scenario": "Image policy blocks the worker. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Verify required file access and set USER in the final stage",
+        "evidence.log": ""
+      },
+      "services": {
+        "Docker": "Image policy blocks the worker"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for container security",
+        "command": "docker inspect worker",
+        "output": "User=root",
+        "key": "evidence"
+      },
+      {
+        "task": "Verify required file access and set USER in the final stage",
+        "command": "docker run --rm --user 1000 worker id",
+        "output": "Runbook action recorded. A non-root runtime limits the impact of application compromise",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 1000",
+        "command": "docker run --rm --user 1000 worker id -u",
+        "output": "1000",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 15,
+    "dayId": 15,
+    "scenario": "A new pod remains unscheduled. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Inspect scheduling events and adjust requests or available capacity",
+        "evidence.log": ""
+      },
+      "services": {
+        "Kubernetes": "A new pod remains unscheduled"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for pods and reconciliation",
+        "command": "kubectl get pods",
+        "output": "api-7 Pending",
+        "key": "evidence"
+      },
+      {
+        "task": "Inspect scheduling events and adjust requests or available capacity",
+        "command": "kubectl describe pod api-7",
+        "output": "Runbook action recorded. The scheduler matches resource requests against allocatable capacity",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 FailedScheduling: insufficient memory",
+        "command": "kubectl get events --sort-by=.metadata.creationTimestamp",
+        "output": "FailedScheduling: insufficient memory",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 16,
+    "dayId": 16,
+    "scenario": "Error rate rises during a rollout. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Restore a known good revision after checking database compatibility",
+        "evidence.log": ""
+      },
+      "services": {
+        "Kubernetes": "Error rate rises during a rollout"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for deployment rollouts",
+        "command": "kubectl rollout status deployment/api",
+        "output": "ProgressDeadlineExceeded",
+        "key": "evidence"
+      },
+      {
+        "task": "Restore a known good revision after checking database compatibility",
+        "command": "kubectl rollout undo deployment/api",
+        "output": "Runbook action recorded. A rolling update keeps old replicas until replacements become ready",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 successfully rolled out",
+        "command": "kubectl rollout status deployment/api",
+        "output": "successfully rolled out",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 17,
+    "dayId": 17,
+    "scenario": "The gateway reports no upstreams. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Align selectors with pod labels and check readiness",
+        "evidence.log": ""
+      },
+      "services": {
+        "Kubernetes": "The gateway reports no upstreams"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for services and selectors",
+        "command": "kubectl get endpoints api",
+        "output": "none",
+        "key": "evidence"
+      },
+      {
+        "task": "Align selectors with pod labels and check readiness",
+        "command": "kubectl get pods --show-labels",
+        "output": "Runbook action recorded. Services discover ready pods through label selectors",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 Selector app=api, pod label app=web",
+        "command": "kubectl describe service api",
+        "output": "Selector app=api, pod label app=web",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 18,
+    "dayId": 18,
+    "scenario": "Worker fails before startup. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Restore the reviewed configuration and keep credentials separate",
+        "evidence.log": ""
+      },
+      "services": {
+        "Kubernetes": "Worker fails before startup"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for configmaps and secrets",
+        "command": "kubectl describe pod worker",
+        "output": "configmap app missing",
+        "key": "evidence"
+      },
+      {
+        "task": "Restore the reviewed configuration and keep credentials separate",
+        "command": "kubectl apply -f config.yaml",
+        "output": "Runbook action recorded. A referenced ConfigMap must exist in the workload namespace",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 app 3 keys",
+        "command": "kubectl get configmap app",
+        "output": "app 3 keys",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 19,
+    "dayId": 19,
+    "scenario": "Slow startup triggers repeated restarts. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Inspect the previous process and allow startup time with a startup probe",
+        "evidence.log": ""
+      },
+      "services": {
+        "Kubernetes": "Slow startup triggers repeated restarts"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for probes and restarts",
+        "command": "kubectl get pod web",
+        "output": "CrashLoopBackOff",
+        "key": "evidence"
+      },
+      {
+        "task": "Inspect the previous process and allow startup time with a startup probe",
+        "command": "kubectl logs web --previous",
+        "output": "Runbook action recorded. Readiness removes traffic while liveness can restart the container",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 Liveness probe failed during warm-up",
+        "command": "kubectl describe pod web",
+        "output": "Liveness probe failed during warm-up",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 20,
+    "dayId": 20,
+    "scenario": "Release validation fails before deployment. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Render overrides locally and review generated manifests",
+        "evidence.log": ""
+      },
+      "services": {
+        "Helm": "Release validation fails before deployment"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for helm templates",
+        "command": "helm lint chart",
+        "output": "missing required value image.tag",
+        "key": "evidence"
+      },
+      {
+        "task": "Render overrides locally and review generated manifests",
+        "command": "helm template api chart --set image.tag=v2",
+        "output": "Runbook action recorded. Templates combine chart defaults with environment overrides",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 1 chart linted, 0 failed",
+        "command": "helm lint chart --set image.tag=v2",
+        "output": "1 chart linted, 0 failed",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 21,
+    "dayId": 21,
+    "scenario": "A chart upgrade changed the wrong port. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Check hooks and persistent data compatibility before rollback",
+        "evidence.log": ""
+      },
+      "services": {
+        "Helm": "A chart upgrade changed the wrong port"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for helm release recovery",
+        "command": "helm history api",
+        "output": "revision 3 failed, revision 2 deployed",
+        "key": "evidence"
+      },
+      {
+        "task": "Check hooks and persistent data compatibility before rollback",
+        "command": "helm rollback api 2",
+        "output": "Runbook action recorded. Helm stores release revisions for controlled rollback",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 revision 4 deployed",
+        "command": "helm status api",
+        "output": "revision 4 deployed",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 22,
+    "dayId": 22,
+    "scenario": "A clean runner lacks provider plugins. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Commit the dependency lock file and review provider changes",
+        "evidence.log": ""
+      },
+      "services": {
+        "Terraform": "A clean runner lacks provider plugins"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for terraform initialization",
+        "command": "terraform version",
+        "output": "Terraform v1.11.0",
+        "key": "evidence"
+      },
+      {
+        "task": "Commit the dependency lock file and review provider changes",
+        "command": "terraform init",
+        "output": "Runbook action recorded. Initialization installs providers and configures the backend",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 registry.terraform.io/hashicorp/aws",
+        "command": "terraform providers",
+        "output": "registry.terraform.io/hashicorp/aws",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 23,
+    "dayId": 23,
+    "scenario": "A reviewer needs the exact proposed changes. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Inspect replacement actions and protect saved plans as sensitive artifacts",
+        "evidence.log": ""
+      },
+      "services": {
+        "Terraform": "A reviewer needs the exact proposed changes"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for reviewing infrastructure changes",
+        "command": "terraform validate",
+        "output": "Success",
+        "key": "evidence"
+      },
+      {
+        "task": "Inspect replacement actions and protect saved plans as sensitive artifacts",
+        "command": "terraform plan -out=tfplan",
+        "output": "Runbook action recorded. Validation checks configuration consistency while a plan compares desired and actual resources",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 Plan: 1 to add, 0 to change, 0 to destroy",
+        "command": "terraform show tfplan",
+        "output": "Plan: 1 to add, 0 to change, 0 to destroy",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 24,
+    "dayId": 24,
+    "scenario": "Manual edits cause drift. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Review drift before choosing to reconcile code or restore configuration",
+        "evidence.log": ""
+      },
+      "services": {
+        "Terraform": "Manual edits cause drift"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for remote state and drift",
+        "command": "terraform state list",
+        "output": "aws_instance.api",
+        "key": "evidence"
+      },
+      {
+        "task": "Review drift before choosing to reconcile code or restore configuration",
+        "command": "terraform plan -refresh-only",
+        "output": "Runbook action recorded. State maps resource addresses to real objects and requires exclusive writes",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 instance_type = t3.micro in state",
+        "command": "terraform state show aws_instance.api",
+        "output": "instance_type = t3.micro in state",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 25,
+    "dayId": 25,
+    "scenario": "The operator cannot confirm web host connectivity. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Verify remote access and Python availability on the intended hosts",
+        "evidence.log": ""
+      },
+      "services": {
+        "Ansible": "The operator cannot confirm web host connectivity"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for ansible inventories",
+        "command": "ansible-inventory --graph",
+        "output": "web: web01",
+        "key": "evidence"
+      },
+      {
+        "task": "Verify remote access and Python availability on the intended hosts",
+        "command": "ansible web -m ping",
+        "output": "Runbook action recorded. Inventory groups define the target scope of a play",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 web01",
+        "command": "ansible web --list-hosts",
+        "output": "web01",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 26,
+    "dayId": 26,
+    "scenario": "Every run restarts the service. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Notify handlers only on real changes and confirm a second run is clean",
+        "evidence.log": ""
+      },
+      "services": {
+        "Ansible": "Every run restarts the service"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for idempotent configuration",
+        "command": "ansible-playbook site.yml --syntax-check",
+        "output": "syntax OK",
+        "key": "evidence"
+      },
+      {
+        "task": "Notify handlers only on real changes and confirm a second run is clean",
+        "command": "ansible-playbook site.yml --check --diff",
+        "output": "Runbook action recorded. Declarative modules converge toward a desired state",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 Configure service and notify handler",
+        "command": "ansible-playbook site.yml --list-tasks",
+        "output": "Configure service and notify handler",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 27,
+    "dayId": 27,
+    "scenario": "A pull request fails its checks. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Inspect the first failing step and reproduce it with pinned dependencies",
+        "evidence.log": ""
+      },
+      "services": {
+        "GitHub Actions": "A pull request fails its checks"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for github actions jobs",
+        "command": "gh run list",
+        "output": "test failed",
+        "key": "evidence"
+      },
+      {
+        "task": "Inspect the first failing step and reproduce it with pinned dependencies",
+        "command": "gh run view --log-failed",
+        "output": "Runbook action recorded. Jobs run on isolated runners and dependencies gate deployment",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 test failed at npm ci",
+        "command": "gh run view 42",
+        "output": "test failed at npm ci",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 28,
+    "dayId": 28,
+    "scenario": "An operator needs a verified release bundle. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Verify artifact provenance and digest before approval",
+        "evidence.log": ""
+      },
+      "services": {
+        "GitHub Actions": "An operator needs a verified release bundle"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for artifact promotion",
+        "command": "gh workflow list",
+        "output": "release active",
+        "key": "evidence"
+      },
+      {
+        "task": "Verify artifact provenance and digest before approval",
+        "command": "gh run download 42 -n bundle",
+        "output": "Runbook action recorded. Promoting one tested artifact prevents environment-specific rebuilds",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 headSha a18bc52",
+        "command": "gh run view 42 --json headSha",
+        "output": "headSha a18bc52",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 29,
+    "dayId": 29,
+    "scenario": "A build runner has stale dependencies. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Recreate dependencies from the lock file in a clean workspace",
+        "evidence.log": ""
+      },
+      "services": {
+        "Jenkins": "A build runner has stale dependencies"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for jenkins pipelines",
+        "command": "cat Jenkinsfile",
+        "output": "stage Test runs npm test",
+        "key": "evidence"
+      },
+      {
+        "task": "Recreate dependencies from the lock file in a clean workspace",
+        "command": "npm ci",
+        "output": "Runbook action recorded. Pipeline as code makes build stages reviewable",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 12 tests passed",
+        "command": "npm test",
+        "output": "12 tests passed",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 30,
+    "dayId": 30,
+    "scenario": "The build lacks test evidence. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Publish the correct report glob and block failed tests",
+        "evidence.log": ""
+      },
+      "services": {
+        "Jenkins": "The build lacks test evidence"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for jenkins quality gates",
+        "command": "cat build.log",
+        "output": "JUnit report missing",
+        "key": "evidence"
+      },
+      {
+        "task": "Publish the correct report glob and block failed tests",
+        "command": "ls reports",
+        "output": "Runbook action recorded. Post actions publish diagnostics even when tests fail",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 tests=12 failures=0",
+        "command": "cat reports/junit.xml",
+        "output": "tests=12 failures=0",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 31,
+    "dayId": 31,
+    "scenario": "A deployment waits after a successful build. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Review environment checks and use an authorized approver",
+        "evidence.log": ""
+      },
+      "services": {
+        "Azure DevOps Pipelines": "A deployment waits after a successful build"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for azure devops pipelines",
+        "command": "az pipelines runs list",
+        "output": "Run 42 waiting for approval",
+        "key": "evidence"
+      },
+      {
+        "task": "Review environment checks and use an authorized approver",
+        "command": "az pipelines runs show --id 42",
+        "output": "Runbook action recorded. Environments can enforce approvals outside the pipeline YAML",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 inProgress",
+        "command": "az pipelines runs show --id 42 --query status",
+        "output": "inProgress",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 32,
+    "dayId": 32,
+    "scenario": "A release cannot find its S3 artifact. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Check the account, prefix and region before changing permissions",
+        "evidence.log": ""
+      },
+      "services": {
+        "AWS": "A release cannot find its S3 artifact"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for aws compute and storage",
+        "command": "aws sts get-caller-identity",
+        "output": "Account sandbox",
+        "key": "evidence"
+      },
+      {
+        "task": "Check the account, prefix and region before changing permissions",
+        "command": "aws s3 ls s3://lab-artifacts/",
+        "output": "Runbook action recorded. EC2 supplies virtual machines while S3 stores objects independently",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 ap-south-1",
+        "command": "aws s3api get-bucket-location --bucket lab-artifacts",
+        "output": "ap-south-1",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": "1. Sign in to AWS Console \u2192 Billing and Cost Management \u2192 Budgets \u2192 Create budget \u2192 Use a template \u2192 Zero spend budget. Enter your alert email and create the budget.\n2. Open Free Tier in Billing and check remaining allowances. Select an eligible region for your account.\n3. Open VPC \u2192 Your VPCs \u2192 select the default VPC if present \u2192 Resource map. Trace a subnet to its route table and internet gateway.\n4. Open EC2 \u2192 Instances, S3 \u2192 Buckets and CloudFormation \u2192 Stacks. Inspect existing inventory only. Do not launch resources.\n\n### Cost safety checklist\n- Confirm alerts are active. Alerts do not cap charges.\n- Check account, service and region eligibility. Skip live work if uncertain.\n- Delete only resources you created for training, including disks and public IPs. Check billing again later. All terminal commands below are simulated."
+  },
+  {
+    "id": 33,
+    "dayId": 33,
+    "scenario": "A private workload times out reaching S3. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Check the S3 gateway endpoint route and endpoint policy",
+        "evidence.log": ""
+      },
+      "services": {
+        "AWS": "A private workload times out reaching S3"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for iam and vpc routing",
+        "command": "aws ec2 describe-route-tables",
+        "output": "private subnet has local route only",
+        "key": "evidence"
+      },
+      {
+        "task": "Check the S3 gateway endpoint route and endpoint policy",
+        "command": "aws ec2 describe-vpc-endpoints",
+        "output": "Runbook action recorded. IAM authorizes API requests while route tables determine network paths",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 outbound HTTPS allowed",
+        "command": "aws ec2 describe-security-groups",
+        "output": "outbound HTTPS allowed",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": "1. Sign in to AWS Console \u2192 Billing and Cost Management \u2192 Budgets \u2192 Create budget \u2192 Use a template \u2192 Zero spend budget. Enter your alert email and create the budget.\n2. Open Free Tier in Billing and check remaining allowances. Select an eligible region for your account.\n3. Open VPC \u2192 Your VPCs \u2192 select the default VPC if present \u2192 Resource map. Trace a subnet to its route table and internet gateway.\n4. Open EC2 \u2192 Instances, S3 \u2192 Buckets and CloudFormation \u2192 Stacks. Inspect existing inventory only. Do not launch resources.\n\n### Cost safety checklist\n- Confirm alerts are active. Alerts do not cap charges.\n- Check account, service and region eligibility. Skip live work if uncertain.\n- Delete only resources you created for training, including disks and public IPs. Check billing again later. All terminal commands below are simulated."
+  },
+  {
+    "id": 34,
+    "dayId": 34,
+    "scenario": "A stack update rolls back. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Find the first resource failure and check service events before retrying",
+        "evidence.log": ""
+      },
+      "services": {
+        "AWS": "A stack update rolls back"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for ecs, eks and cloudformation",
+        "command": "aws cloudformation describe-stacks",
+        "output": "UPDATE_ROLLBACK_COMPLETE",
+        "key": "evidence"
+      },
+      {
+        "task": "Find the first resource failure and check service events before retrying",
+        "command": "aws cloudformation describe-stack-events",
+        "output": "Runbook action recorded. ECS runs tasks and EKS manages Kubernetes while stacks track infrastructure changes",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 deployment stopped: image unavailable",
+        "command": "aws ecs describe-services --cluster lab --services api",
+        "output": "deployment stopped: image unavailable",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": "1. Sign in to AWS Console \u2192 Billing and Cost Management \u2192 Budgets \u2192 Create budget \u2192 Use a template \u2192 Zero spend budget. Enter your alert email and create the budget.\n2. Open Free Tier in Billing and check remaining allowances. Select an eligible region for your account.\n3. Open VPC \u2192 Your VPCs \u2192 select the default VPC if present \u2192 Resource map. Trace a subnet to its route table and internet gateway.\n4. Open EC2 \u2192 Instances, S3 \u2192 Buckets and CloudFormation \u2192 Stacks. Inspect existing inventory only. Do not launch resources.\n\n### Cost safety checklist\n- Confirm alerts are active. Alerts do not cap charges.\n- Check account, service and region eligibility. Skip live work if uncertain.\n- Delete only resources you created for training, including disks and public IPs. Check billing again later. All terminal commands below are simulated."
+  },
+  {
+    "id": 35,
+    "dayId": 35,
+    "scenario": "A VM operator receives AuthorizationFailed. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Check principal, scope and role before requesting least privilege",
+        "evidence.log": ""
+      },
+      "services": {
+        "Azure": "A VM operator receives AuthorizationFailed"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for azure identity and networking",
+        "command": "az account show",
+        "output": "Subscription lab",
+        "key": "evidence"
+      },
+      {
+        "task": "Check principal, scope and role before requesting least privilege",
+        "command": "az role assignment list --all",
+        "output": "Runbook action recorded. Entra ID authenticates identities and role assignments authorize resource actions",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 lab-vnet 10.20.0.0/16",
+        "command": "az network vnet list",
+        "output": "lab-vnet 10.20.0.0/16",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": "1. Open Azure Portal \u2192 Cost Management + Billing \u2192 Subscriptions \u2192 select the training subscription \u2192 Budgets \u2192 Add. If unavailable, stay in simulation.\n2. Set a monthly reset, the smallest permitted positive budget, a 50% actual cost alert and your email. Review and create.\n3. Open Free services and confirm region and remaining allowance. Open Virtual networks \u2192 select an existing training network \u2192 Subnets. Inspect address ranges.\n4. Open Resource groups \u2192 select a training group \u2192 Access control (IAM) \u2192 View my access. Inspect Storage accounts and Kubernetes services without creating resources.\n\n### Cost safety checklist\n- Confirm alerts are active. Alerts do not cap charges.\n- Check account, service and region eligibility. Skip live work if uncertain.\n- Delete only resources you created for training, including disks and public IPs. Check billing again later. All terminal commands below are simulated."
+  },
+  {
+    "id": 36,
+    "dayId": 36,
+    "scenario": "A proposed cluster may exceed the training budget. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Review generated resources and pricing without creating a cluster",
+        "evidence.log": ""
+      },
+      "services": {
+        "Azure": "A proposed cluster may exceed the training budget"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for aks, bicep and cost controls",
+        "command": "az group list",
+        "output": "rg-lab",
+        "key": "evidence"
+      },
+      {
+        "task": "Review generated resources and pricing without creating a cluster",
+        "command": "az bicep build --file main.bicep",
+        "output": "Runbook action recorded. Bicep compiles to ARM templates and resource groups organize lifecycle",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 Bicep CLI available",
+        "command": "az bicep version",
+        "output": "Bicep CLI available",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": "1. Open Azure Portal \u2192 Cost Management + Billing \u2192 Subscriptions \u2192 select the training subscription \u2192 Budgets \u2192 Add. If unavailable, stay in simulation.\n2. Set a monthly reset, the smallest permitted positive budget, a 50% actual cost alert and your email. Review and create.\n3. Open Free services and confirm region and remaining allowance. Open Virtual networks \u2192 select an existing training network \u2192 Subnets. Inspect address ranges.\n4. Open Resource groups \u2192 select a training group \u2192 Access control (IAM) \u2192 View my access. Inspect Storage accounts and Kubernetes services without creating resources.\n\n### Cost safety checklist\n- Confirm alerts are active. Alerts do not cap charges.\n- Check account, service and region eligibility. Skip live work if uncertain.\n- Delete only resources you created for training, including disks and public IPs. Check billing again later. All terminal commands below are simulated."
+  },
+  {
+    "id": 37,
+    "dayId": 37,
+    "scenario": "A dashboard shows a gap despite valid configuration. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Inspect scrape health, dashboard time range and matching log timestamps",
+        "evidence.log": ""
+      },
+      "services": {
+        "Prometheus": "A dashboard shows a gap despite valid configuration"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for metrics, dashboards and logs",
+        "command": "promtool check config prometheus.yml",
+        "output": "SUCCESS",
+        "key": "evidence"
+      },
+      {
+        "task": "Inspect scrape health, dashboard time range and matching log timestamps",
+        "command": "curl localhost:9090/api/v1/targets",
+        "output": "Runbook action recorded. Prometheus scrapes metrics, Grafana queries them and ELK indexes logs",
+        "key": "action"
+      },
+      {
+        "task": "Check the Grafana API",
+        "command": "curl localhost:3000/api/health",
+        "output": "database ok",
+        "key": "grafana"
+      },
+      {
+        "task": "Check lab Elasticsearch health",
+        "command": "curl localhost:9200/_cluster/health",
+        "output": "green",
+        "key": "elk"
+      },
+      {
+        "task": "Verify the observation \u2014 Prometheus Server is Ready",
+        "command": "curl localhost:9090/-/ready",
+        "output": "Prometheus Server is Ready",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 38,
+    "dayId": 38,
+    "scenario": "A pipeline receives a secret access denial. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Check the assigned policy, mount version and token lifetime without printing secrets",
+        "evidence.log": ""
+      },
+      "services": {
+        "Vault": "A pipeline receives a secret access denial"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for vault and devsecops",
+        "command": "vault status",
+        "output": "sealed false",
+        "key": "evidence"
+      },
+      {
+        "task": "Check the assigned policy, mount version and token lifetime without printing secrets",
+        "command": "vault token capabilities secret/data/app",
+        "output": "Runbook action recorded. Short-lived credentials reduce exposure and policies restrict secret paths",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 120s",
+        "command": "vault token lookup -field=ttl",
+        "output": "120s",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 39,
+    "dayId": 39,
+    "scenario": "Reviewers require evidence before deployment. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Document the plan, artifact digest, smoke test and recovery procedure",
+        "evidence.log": ""
+      },
+      "services": {
+        "Terraform": "Reviewers require evidence before deployment"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for capstone delivery review",
+        "command": "terraform fmt -check",
+        "output": "clean",
+        "key": "evidence"
+      },
+      {
+        "task": "Document the plan, artifact digest, smoke test and recovery procedure",
+        "command": "terraform validate",
+        "output": "Runbook action recorded. A release needs reproducible infrastructure and a tested rollback path",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 local validation complete",
+        "command": "terraform providers",
+        "output": "local validation complete",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  },
+  {
+    "id": 40,
+    "dayId": 40,
+    "scenario": "Checkout errors spike immediately after release. Follow the incident runbook and verify your response.",
+    "initial": {
+      "files": {
+        "runbook.txt": "Correlate the release with errors, mitigate safely and verify recovery with user metrics",
+        "evidence.log": ""
+      },
+      "services": {
+        "Kubernetes": "Checkout errors spike immediately after release"
+      },
+      "flags": {}
+    },
+    "steps": [
+      {
+        "task": "Collect evidence for incident interview rehearsal",
+        "command": "kubectl get deployments",
+        "output": "api 1/3 ready",
+        "key": "evidence"
+      },
+      {
+        "task": "Correlate the release with errors, mitigate safely and verify recovery with user metrics",
+        "command": "kubectl rollout history deployment/api",
+        "output": "Runbook action recorded. Good incident responses separate impact, mitigation and root cause",
+        "key": "action"
+      },
+      {
+        "task": "Verify the observation \u2014 rollout stalled, incident response needed",
+        "command": "kubectl rollout status deployment/api",
+        "output": "rollout stalled, incident response needed",
+        "key": "observation"
+      },
+      {
+        "task": "Record findings and verify the runbook (type check)",
+        "command": "check",
+        "output": "Evidence and action verified",
+        "key": "verified"
+      }
+    ],
+    "guide": ""
+  }
+]

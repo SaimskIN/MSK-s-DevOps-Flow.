@@ -1,0 +1,402 @@
+[
+  {
+    "id": 1,
+    "phase": "Foundations",
+    "title": "Linux permissions",
+    "toolId": 1,
+    "objectives": [
+      "Execution requires the execute bit and traversal rights on parent directories",
+      "Respond to this incident \u2014 Permission denied when launching the release script"
+    ]
+  },
+  {
+    "id": 2,
+    "phase": "Foundations",
+    "title": "Processes and disk pressure",
+    "toolId": 1,
+    "objectives": [
+      "A full filesystem blocks writes even when CPU is idle",
+      "Respond to this incident \u2014 The application stops writing audit logs"
+    ]
+  },
+  {
+    "id": 3,
+    "phase": "Foundations",
+    "title": "DNS and TCP reachability",
+    "toolId": 1,
+    "objectives": [
+      "Name resolution and transport connectivity are independent checks",
+      "Respond to this incident \u2014 DNS resolves but requests time out"
+    ]
+  },
+  {
+    "id": 4,
+    "phase": "Foundations",
+    "title": "Git snapshots",
+    "toolId": 2,
+    "objectives": [
+      "The index selects the exact changes included in the next commit",
+      "Respond to this incident \u2014 A fix is missing from the staged diff"
+    ]
+  },
+  {
+    "id": 5,
+    "phase": "Foundations",
+    "title": "Bash failure handling",
+    "toolId": 3,
+    "objectives": [
+      "A pipeline normally reports the final command status",
+      "Respond to this incident \u2014 A failed build reports success"
+    ]
+  },
+  {
+    "id": 6,
+    "phase": "Scripting and Version Control",
+    "title": "Python automation",
+    "toolId": 4,
+    "objectives": [
+      "An isolated environment keeps dependencies separate from system packages",
+      "Respond to this incident \u2014 A scheduled inventory job cannot import requests"
+    ]
+  },
+  {
+    "id": 7,
+    "phase": "Scripting and Version Control",
+    "title": "Parsing service inventory",
+    "toolId": 4,
+    "objectives": [
+      "Structured input must be validated before automation mutates hosts",
+      "Respond to this incident \u2014 Inventory generation returned malformed JSON"
+    ]
+  },
+  {
+    "id": 8,
+    "phase": "Scripting and Version Control",
+    "title": "Safe rollback on a shared branch",
+    "toolId": 2,
+    "objectives": [
+      "Revert records an inverse change while preserving shared history",
+      "Respond to this incident \u2014 A merged release breaks checkout"
+    ]
+  },
+  {
+    "id": 9,
+    "phase": "Containers",
+    "title": "Docker image layers",
+    "toolId": 5,
+    "objectives": [
+      "An image combines cached filesystem layers with runtime metadata",
+      "Respond to this incident \u2014 A new site has no tagged build"
+    ]
+  },
+  {
+    "id": 10,
+    "phase": "Containers",
+    "title": "Port mapping and health checks",
+    "toolId": 5,
+    "objectives": [
+      "Published ports map host traffic to the service port inside the container",
+      "Respond to this incident \u2014 The site responds but the health probe fails"
+    ]
+  },
+  {
+    "id": 11,
+    "phase": "Containers",
+    "title": "Persistent Docker volumes",
+    "toolId": 5,
+    "objectives": [
+      "Container writable layers disappear on replacement",
+      "Respond to this incident \u2014 A disposable database loses records after recreation"
+    ]
+  },
+  {
+    "id": 12,
+    "phase": "Containers",
+    "title": "Compose service discovery",
+    "toolId": 6,
+    "objectives": [
+      "Each service has its own loopback interface on a Compose network",
+      "Respond to this incident \u2014 API cannot reach the database service"
+    ]
+  },
+  {
+    "id": 13,
+    "phase": "Containers",
+    "title": "Compose startup order",
+    "toolId": 6,
+    "objectives": [
+      "Process startup does not guarantee application readiness",
+      "Respond to this incident \u2014 API exits during cold start"
+    ]
+  },
+  {
+    "id": 14,
+    "phase": "Containers",
+    "title": "Container security",
+    "toolId": 5,
+    "objectives": [
+      "A non-root runtime limits the impact of application compromise",
+      "Respond to this incident \u2014 Image policy blocks the worker"
+    ]
+  },
+  {
+    "id": 15,
+    "phase": "Orchestration",
+    "title": "Pods and reconciliation",
+    "toolId": 7,
+    "objectives": [
+      "The scheduler matches resource requests against allocatable capacity",
+      "Respond to this incident \u2014 A new pod remains unscheduled"
+    ]
+  },
+  {
+    "id": 16,
+    "phase": "Orchestration",
+    "title": "Deployment rollouts",
+    "toolId": 7,
+    "objectives": [
+      "A rolling update keeps old replicas until replacements become ready",
+      "Respond to this incident \u2014 Error rate rises during a rollout"
+    ]
+  },
+  {
+    "id": 17,
+    "phase": "Orchestration",
+    "title": "Services and selectors",
+    "toolId": 7,
+    "objectives": [
+      "Services discover ready pods through label selectors",
+      "Respond to this incident \u2014 The gateway reports no upstreams"
+    ]
+  },
+  {
+    "id": 18,
+    "phase": "Orchestration",
+    "title": "ConfigMaps and secrets",
+    "toolId": 7,
+    "objectives": [
+      "A referenced ConfigMap must exist in the workload namespace",
+      "Respond to this incident \u2014 Worker fails before startup"
+    ]
+  },
+  {
+    "id": 19,
+    "phase": "Orchestration",
+    "title": "Probes and restarts",
+    "toolId": 7,
+    "objectives": [
+      "Readiness removes traffic while liveness can restart the container",
+      "Respond to this incident \u2014 Slow startup triggers repeated restarts"
+    ]
+  },
+  {
+    "id": 20,
+    "phase": "Orchestration",
+    "title": "Helm templates",
+    "toolId": 8,
+    "objectives": [
+      "Templates combine chart defaults with environment overrides",
+      "Respond to this incident \u2014 Release validation fails before deployment"
+    ]
+  },
+  {
+    "id": 21,
+    "phase": "Orchestration",
+    "title": "Helm release recovery",
+    "toolId": 8,
+    "objectives": [
+      "Helm stores release revisions for controlled rollback",
+      "Respond to this incident \u2014 A chart upgrade changed the wrong port"
+    ]
+  },
+  {
+    "id": 22,
+    "phase": "Infrastructure as Code",
+    "title": "Terraform initialization",
+    "toolId": 9,
+    "objectives": [
+      "Initialization installs providers and configures the backend",
+      "Respond to this incident \u2014 A clean runner lacks provider plugins"
+    ]
+  },
+  {
+    "id": 23,
+    "phase": "Infrastructure as Code",
+    "title": "Reviewing infrastructure changes",
+    "toolId": 9,
+    "objectives": [
+      "Validation checks configuration consistency while a plan compares desired and actual resources",
+      "Respond to this incident \u2014 A reviewer needs the exact proposed changes"
+    ]
+  },
+  {
+    "id": 24,
+    "phase": "Infrastructure as Code",
+    "title": "Remote state and drift",
+    "toolId": 9,
+    "objectives": [
+      "State maps resource addresses to real objects and requires exclusive writes",
+      "Respond to this incident \u2014 Manual edits cause drift"
+    ]
+  },
+  {
+    "id": 25,
+    "phase": "Infrastructure as Code",
+    "title": "Ansible inventories",
+    "toolId": 10,
+    "objectives": [
+      "Inventory groups define the target scope of a play",
+      "Respond to this incident \u2014 The operator cannot confirm web host connectivity"
+    ]
+  },
+  {
+    "id": 26,
+    "phase": "Infrastructure as Code",
+    "title": "Idempotent configuration",
+    "toolId": 10,
+    "objectives": [
+      "Declarative modules converge toward a desired state",
+      "Respond to this incident \u2014 Every run restarts the service"
+    ]
+  },
+  {
+    "id": 27,
+    "phase": "CI/CD",
+    "title": "GitHub Actions jobs",
+    "toolId": 11,
+    "objectives": [
+      "Jobs run on isolated runners and dependencies gate deployment",
+      "Respond to this incident \u2014 A pull request fails its checks"
+    ]
+  },
+  {
+    "id": 28,
+    "phase": "CI/CD",
+    "title": "Artifact promotion",
+    "toolId": 11,
+    "objectives": [
+      "Promoting one tested artifact prevents environment-specific rebuilds",
+      "Respond to this incident \u2014 An operator needs a verified release bundle"
+    ]
+  },
+  {
+    "id": 29,
+    "phase": "CI/CD",
+    "title": "Jenkins pipelines",
+    "toolId": 12,
+    "objectives": [
+      "Pipeline as code makes build stages reviewable",
+      "Respond to this incident \u2014 A build runner has stale dependencies"
+    ]
+  },
+  {
+    "id": 30,
+    "phase": "CI/CD",
+    "title": "Jenkins quality gates",
+    "toolId": 12,
+    "objectives": [
+      "Post actions publish diagnostics even when tests fail",
+      "Respond to this incident \u2014 The build lacks test evidence"
+    ]
+  },
+  {
+    "id": 31,
+    "phase": "CI/CD",
+    "title": "Azure DevOps Pipelines",
+    "toolId": 13,
+    "objectives": [
+      "Environments can enforce approvals outside the pipeline YAML",
+      "Respond to this incident \u2014 A deployment waits after a successful build"
+    ]
+  },
+  {
+    "id": 32,
+    "phase": "Cloud",
+    "title": "AWS compute and storage",
+    "toolId": 14,
+    "objectives": [
+      "EC2 supplies virtual machines while S3 stores objects independently",
+      "Respond to this incident \u2014 A release cannot find its S3 artifact"
+    ]
+  },
+  {
+    "id": 33,
+    "phase": "Cloud",
+    "title": "IAM and VPC routing",
+    "toolId": 14,
+    "objectives": [
+      "IAM authorizes API requests while route tables determine network paths",
+      "Respond to this incident \u2014 A private workload times out reaching S3"
+    ]
+  },
+  {
+    "id": 34,
+    "phase": "Cloud",
+    "title": "ECS, EKS and CloudFormation",
+    "toolId": 14,
+    "objectives": [
+      "ECS runs tasks and EKS manages Kubernetes while stacks track infrastructure changes",
+      "Respond to this incident \u2014 A stack update rolls back"
+    ]
+  },
+  {
+    "id": 35,
+    "phase": "Cloud",
+    "title": "Azure identity and networking",
+    "toolId": 15,
+    "objectives": [
+      "Entra ID authenticates identities and role assignments authorize resource actions",
+      "Respond to this incident \u2014 A VM operator receives AuthorizationFailed"
+    ]
+  },
+  {
+    "id": 36,
+    "phase": "Cloud",
+    "title": "AKS, Bicep and cost controls",
+    "toolId": 15,
+    "objectives": [
+      "Bicep compiles to ARM templates and resource groups organize lifecycle",
+      "Respond to this incident \u2014 A proposed cluster may exceed the training budget"
+    ]
+  },
+  {
+    "id": 37,
+    "phase": "Observability and Security",
+    "title": "Metrics, dashboards and logs",
+    "toolId": 16,
+    "objectives": [
+      "Prometheus scrapes metrics, Grafana queries them and ELK indexes logs",
+      "Respond to this incident \u2014 A dashboard shows a gap despite valid configuration"
+    ]
+  },
+  {
+    "id": 38,
+    "phase": "Observability and Security",
+    "title": "Vault and DevSecOps",
+    "toolId": 19,
+    "objectives": [
+      "Short-lived credentials reduce exposure and policies restrict secret paths",
+      "Respond to this incident \u2014 A pipeline receives a secret access denial"
+    ]
+  },
+  {
+    "id": 39,
+    "phase": "Capstone and Interview Prep",
+    "title": "Capstone delivery review",
+    "toolId": 9,
+    "objectives": [
+      "A release needs reproducible infrastructure and a tested rollback path",
+      "Respond to this incident \u2014 Reviewers require evidence before deployment"
+    ]
+  },
+  {
+    "id": 40,
+    "phase": "Capstone and Interview Prep",
+    "title": "Incident interview rehearsal",
+    "toolId": 7,
+    "objectives": [
+      "Good incident responses separate impact, mitigation and root cause",
+      "Respond to this incident \u2014 Checkout errors spike immediately after release"
+    ]
+  }
+]

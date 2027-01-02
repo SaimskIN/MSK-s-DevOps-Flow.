@@ -1,0 +1,1016 @@
+[
+  {
+    "id": 1,
+    "toolId": 1,
+    "front": "Linux \u00b7 Inode",
+    "back": "Filesystem record for metadata"
+  },
+  {
+    "id": 2,
+    "toolId": 1,
+    "front": "Linux \u00b7 PID",
+    "back": "Process identifier"
+  },
+  {
+    "id": 3,
+    "toolId": 1,
+    "front": "Linux \u00b7 systemd",
+    "back": "Service manager"
+  },
+  {
+    "id": 4,
+    "toolId": 1,
+    "front": "Linux \u00b7 systemctl status nginx",
+    "back": "Read service state"
+  },
+  {
+    "id": 5,
+    "toolId": 1,
+    "front": "Linux \u00b7 journalctl -u nginx",
+    "back": "Read unit logs"
+  },
+  {
+    "id": 6,
+    "toolId": 1,
+    "front": "Linux \u00b7 ls -l deploy.sh",
+    "back": "Inspect linux permissions \u2014 -rw-r----- deploy.sh"
+  },
+  {
+    "id": 7,
+    "toolId": 1,
+    "front": "Linux \u00b7 chmod u+x deploy.sh",
+    "back": "Grant only the owner execution and verify the mount permits execution"
+  },
+  {
+    "id": 8,
+    "toolId": 1,
+    "front": "Linux \u00b7 df -h /var",
+    "back": "Inspect processes and disk pressure \u2014 /var 98% used"
+  },
+  {
+    "id": 9,
+    "toolId": 1,
+    "front": "Linux \u00b7 du -sh /var/log",
+    "back": "Locate growth, rotate logs and check for deleted open files"
+  },
+  {
+    "id": 10,
+    "toolId": 1,
+    "front": "Linux \u00b7 getent hosts api.internal",
+    "back": "Inspect dns and tcp reachability \u2014 10.0.0.8 api.internal"
+  },
+  {
+    "id": 11,
+    "toolId": 1,
+    "front": "Linux \u00b7 curl -Iv https://api.internal",
+    "back": "Inspect connection timing, routes and firewall rules before changing DNS"
+  },
+  {
+    "id": 12,
+    "toolId": 2,
+    "front": "Git \u00b7 Index",
+    "back": "Staged snapshot"
+  },
+  {
+    "id": 13,
+    "toolId": 2,
+    "front": "Git \u00b7 HEAD",
+    "back": "Current checkout"
+  },
+  {
+    "id": 14,
+    "toolId": 2,
+    "front": "Git \u00b7 Rebase",
+    "back": "Replay commits on a new base"
+  },
+  {
+    "id": 15,
+    "toolId": 2,
+    "front": "Git \u00b7 git diff",
+    "back": "Review unstaged changes"
+  },
+  {
+    "id": 16,
+    "toolId": 2,
+    "front": "Git \u00b7 git fetch",
+    "back": "Refresh remote references"
+  },
+  {
+    "id": 17,
+    "toolId": 2,
+    "front": "Git \u00b7 git status --short",
+    "back": "Inspect git snapshots \u2014  M app.py"
+  },
+  {
+    "id": 18,
+    "toolId": 2,
+    "front": "Git \u00b7 git add app.py",
+    "back": "Stage the intended file and inspect git diff --cached"
+  },
+  {
+    "id": 19,
+    "toolId": 2,
+    "front": "Git \u00b7 git log --oneline",
+    "back": "Inspect safe rollback on a shared branch \u2014 a18bc52 faulty release"
+  },
+  {
+    "id": 20,
+    "toolId": 2,
+    "front": "Git \u00b7 git revert --no-edit a18bc52",
+    "back": "Review the inverse patch and run regression tests before promoting"
+  },
+  {
+    "id": 21,
+    "toolId": 3,
+    "front": "Bash \u00b7 Exit code",
+    "back": "Zero usually indicates success"
+  },
+  {
+    "id": 22,
+    "toolId": 3,
+    "front": "Bash \u00b7 Pipe",
+    "back": "Connect stdout to stdin"
+  },
+  {
+    "id": 23,
+    "toolId": 3,
+    "front": "Bash \u00b7 bash -n deploy.sh",
+    "back": "Check syntax"
+  },
+  {
+    "id": 24,
+    "toolId": 3,
+    "front": "Bash \u00b7 bash -x demo.sh",
+    "back": "Trace only non-sensitive scripts"
+  },
+  {
+    "id": 25,
+    "toolId": 3,
+    "front": "Bash \u00b7 cat deploy.sh",
+    "back": "Inspect bash failure handling \u2014 build \u23ae tee build.log"
+  },
+  {
+    "id": 26,
+    "toolId": 3,
+    "front": "Bash \u00b7 set -o pipefail",
+    "back": "Propagate a failed pipeline stage and handle nonzero exit codes"
+  },
+  {
+    "id": 27,
+    "toolId": 4,
+    "front": "Python \u00b7 venv",
+    "back": "Isolated environment"
+  },
+  {
+    "id": 28,
+    "toolId": 4,
+    "front": "Python \u00b7 Exception",
+    "back": "Error propagated to a handler"
+  },
+  {
+    "id": 29,
+    "toolId": 4,
+    "front": "Python \u00b7 python -m venv .venv",
+    "back": "Create environment"
+  },
+  {
+    "id": 30,
+    "toolId": 4,
+    "front": "Python \u00b7 python -m unittest",
+    "back": "Run tests"
+  },
+  {
+    "id": 31,
+    "toolId": 4,
+    "front": "Python \u00b7 python -m pip check",
+    "back": "Inspect python automation \u2014 requests missing"
+  },
+  {
+    "id": 32,
+    "toolId": 4,
+    "front": "Python \u00b7 python -m pip install -r requirements.txt",
+    "back": "Use the same virtual environment for installation and execution"
+  },
+  {
+    "id": 33,
+    "toolId": 4,
+    "front": "Python \u00b7 python -m json.tool hosts.json",
+    "back": "Inspect parsing service inventory \u2014 Expecting value at line 2"
+  },
+  {
+    "id": 34,
+    "toolId": 4,
+    "front": "Python \u00b7 python validate.py --dry-run",
+    "back": "Reject invalid records, report the failing field and preserve the previous inventory"
+  },
+  {
+    "id": 35,
+    "toolId": 5,
+    "front": "Docker \u00b7 Image",
+    "back": "Immutable filesystem and metadata"
+  },
+  {
+    "id": 36,
+    "toolId": 5,
+    "front": "Docker \u00b7 Container",
+    "back": "Runtime instance of an image"
+  },
+  {
+    "id": 37,
+    "toolId": 5,
+    "front": "Docker \u00b7 Volume",
+    "back": "Storage independent of container lifecycle"
+  },
+  {
+    "id": 38,
+    "toolId": 5,
+    "front": "Docker \u00b7 docker ps",
+    "back": "List active containers"
+  },
+  {
+    "id": 39,
+    "toolId": 5,
+    "front": "Docker \u00b7 docker image ls",
+    "back": "List local images"
+  },
+  {
+    "id": 40,
+    "toolId": 5,
+    "front": "Docker \u00b7 cat Dockerfile",
+    "back": "Inspect docker image layers \u2014 FROM nginx:alpine"
+  },
+  {
+    "id": 41,
+    "toolId": 5,
+    "front": "Docker \u00b7 docker build -t web:v1 .",
+    "back": "Build from a small context and identify the artifact with a unique tag"
+  },
+  {
+    "id": 42,
+    "toolId": 5,
+    "front": "Docker \u00b7 docker logs web",
+    "back": "Inspect port mapping and health checks \u2014 probe /bad returned 404"
+  },
+  {
+    "id": 43,
+    "toolId": 5,
+    "front": "Docker \u00b7 docker exec web wget -qO- http://localhost/",
+    "back": "Verify the correct endpoint and recreate the container with a matching probe"
+  },
+  {
+    "id": 44,
+    "toolId": 5,
+    "front": "Docker \u00b7 docker inspect db",
+    "back": "Inspect persistent docker volumes \u2014 Mounts empty"
+  },
+  {
+    "id": 45,
+    "toolId": 5,
+    "front": "Docker \u00b7 docker volume create pgdata",
+    "back": "Mount the named volume at the data directory and test restore separately"
+  },
+  {
+    "id": 46,
+    "toolId": 5,
+    "front": "Docker \u00b7 docker inspect worker",
+    "back": "Inspect container security \u2014 User=root"
+  },
+  {
+    "id": 47,
+    "toolId": 5,
+    "front": "Docker \u00b7 docker run --rm --user 1000 worker id",
+    "back": "Verify required file access and set USER in the final stage"
+  },
+  {
+    "id": 48,
+    "toolId": 6,
+    "front": "Docker Compose \u00b7 Service",
+    "back": "Container definition"
+  },
+  {
+    "id": 49,
+    "toolId": 6,
+    "front": "Docker Compose \u00b7 Network",
+    "back": "Connectivity boundary"
+  },
+  {
+    "id": 50,
+    "toolId": 6,
+    "front": "Docker Compose \u00b7 docker compose up -d",
+    "back": "Start in background"
+  },
+  {
+    "id": 51,
+    "toolId": 6,
+    "front": "Docker Compose \u00b7 docker compose down",
+    "back": "Remove stack containers and network"
+  },
+  {
+    "id": 52,
+    "toolId": 6,
+    "front": "Docker Compose \u00b7 docker compose config",
+    "back": "Inspect compose service discovery \u2014 DB_HOST=localhost"
+  },
+  {
+    "id": 53,
+    "toolId": 6,
+    "front": "Docker Compose \u00b7 docker compose exec api getent hosts db",
+    "back": "Use the service name and internal port for container traffic"
+  },
+  {
+    "id": 54,
+    "toolId": 6,
+    "front": "Docker Compose \u00b7 docker compose ps",
+    "back": "Inspect compose startup order \u2014 db starting, api exited"
+  },
+  {
+    "id": 55,
+    "toolId": 6,
+    "front": "Docker Compose \u00b7 docker compose logs db",
+    "back": "Gate startup on a database health check and add retry backoff"
+  },
+  {
+    "id": 56,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 Pod",
+    "back": "Smallest schedulable workload"
+  },
+  {
+    "id": 57,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 Deployment",
+    "back": "Replica rollout controller"
+  },
+  {
+    "id": 58,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 Service",
+    "back": "Stable network endpoint"
+  },
+  {
+    "id": 59,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 HPA",
+    "back": "Horizontal Pod Autoscaler"
+  },
+  {
+    "id": 60,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl get pods -A",
+    "back": "List pods across namespaces"
+  },
+  {
+    "id": 61,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl get events",
+    "back": "Inspect recent cluster events"
+  },
+  {
+    "id": 62,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl get pods",
+    "back": "Inspect pods and reconciliation \u2014 api-7 Pending"
+  },
+  {
+    "id": 63,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl describe pod api-7",
+    "back": "Inspect scheduling events and adjust requests or available capacity"
+  },
+  {
+    "id": 64,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl rollout status deployment/api",
+    "back": "Inspect deployment rollouts \u2014 ProgressDeadlineExceeded"
+  },
+  {
+    "id": 65,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl rollout undo deployment/api",
+    "back": "Restore a known good revision after checking database compatibility"
+  },
+  {
+    "id": 66,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl get endpoints api",
+    "back": "Inspect services and selectors \u2014 none"
+  },
+  {
+    "id": 67,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl get pods --show-labels",
+    "back": "Align selectors with pod labels and check readiness"
+  },
+  {
+    "id": 68,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl describe pod worker",
+    "back": "Inspect configmaps and secrets \u2014 configmap app missing"
+  },
+  {
+    "id": 69,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl apply -f config.yaml",
+    "back": "Restore the reviewed configuration and keep credentials separate"
+  },
+  {
+    "id": 70,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl get pod web",
+    "back": "Inspect probes and restarts \u2014 CrashLoopBackOff"
+  },
+  {
+    "id": 71,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl logs web --previous",
+    "back": "Inspect the previous process and allow startup time with a startup probe"
+  },
+  {
+    "id": 72,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl get deployments",
+    "back": "Inspect incident interview rehearsal \u2014 api 1/3 ready"
+  },
+  {
+    "id": 73,
+    "toolId": 7,
+    "front": "Kubernetes \u00b7 kubectl rollout history deployment/api",
+    "back": "Correlate the release with errors, mitigate safely and verify recovery with user metrics"
+  },
+  {
+    "id": 74,
+    "toolId": 8,
+    "front": "Helm \u00b7 Chart",
+    "back": "Template package"
+  },
+  {
+    "id": 75,
+    "toolId": 8,
+    "front": "Helm \u00b7 Release",
+    "back": "Installed chart instance"
+  },
+  {
+    "id": 76,
+    "toolId": 8,
+    "front": "Helm \u00b7 helm list",
+    "back": "List releases"
+  },
+  {
+    "id": 77,
+    "toolId": 8,
+    "front": "Helm \u00b7 helm get values api",
+    "back": "Inspect supplied overrides"
+  },
+  {
+    "id": 78,
+    "toolId": 8,
+    "front": "Helm \u00b7 helm lint chart",
+    "back": "Inspect helm templates \u2014 missing required value image.tag"
+  },
+  {
+    "id": 79,
+    "toolId": 8,
+    "front": "Helm \u00b7 helm template api chart --set image.tag=v2",
+    "back": "Render overrides locally and review generated manifests"
+  },
+  {
+    "id": 80,
+    "toolId": 8,
+    "front": "Helm \u00b7 helm history api",
+    "back": "Inspect helm release recovery \u2014 revision 3 failed, revision 2 deployed"
+  },
+  {
+    "id": 81,
+    "toolId": 8,
+    "front": "Helm \u00b7 helm rollback api 2",
+    "back": "Check hooks and persistent data compatibility before rollback"
+  },
+  {
+    "id": 82,
+    "toolId": 9,
+    "front": "Terraform \u00b7 Provider",
+    "back": "Resource API plugin"
+  },
+  {
+    "id": 83,
+    "toolId": 9,
+    "front": "Terraform \u00b7 State",
+    "back": "Address to object mapping"
+  },
+  {
+    "id": 84,
+    "toolId": 9,
+    "front": "Terraform \u00b7 Module",
+    "back": "Reusable group of resources"
+  },
+  {
+    "id": 85,
+    "toolId": 9,
+    "front": "Terraform \u00b7 terraform fmt",
+    "back": "Normalize formatting"
+  },
+  {
+    "id": 86,
+    "toolId": 9,
+    "front": "Terraform \u00b7 terraform show tfplan",
+    "back": "Read a saved plan"
+  },
+  {
+    "id": 87,
+    "toolId": 9,
+    "front": "Terraform \u00b7 terraform version",
+    "back": "Inspect terraform initialization \u2014 Terraform v1.11.0"
+  },
+  {
+    "id": 88,
+    "toolId": 9,
+    "front": "Terraform \u00b7 terraform init",
+    "back": "Commit the dependency lock file and review provider changes"
+  },
+  {
+    "id": 89,
+    "toolId": 9,
+    "front": "Terraform \u00b7 terraform validate",
+    "back": "Inspect reviewing infrastructure changes \u2014 Success"
+  },
+  {
+    "id": 90,
+    "toolId": 9,
+    "front": "Terraform \u00b7 terraform plan -out=tfplan",
+    "back": "Inspect replacement actions and protect saved plans as sensitive artifacts"
+  },
+  {
+    "id": 91,
+    "toolId": 9,
+    "front": "Terraform \u00b7 terraform state list",
+    "back": "Inspect remote state and drift \u2014 aws_instance.api"
+  },
+  {
+    "id": 92,
+    "toolId": 9,
+    "front": "Terraform \u00b7 terraform plan -refresh-only",
+    "back": "Review drift before choosing to reconcile code or restore configuration"
+  },
+  {
+    "id": 93,
+    "toolId": 9,
+    "front": "Terraform \u00b7 terraform fmt -check",
+    "back": "Inspect capstone delivery review \u2014 clean"
+  },
+  {
+    "id": 94,
+    "toolId": 10,
+    "front": "Ansible \u00b7 Playbook",
+    "back": "Ordered plays"
+  },
+  {
+    "id": 95,
+    "toolId": 10,
+    "front": "Ansible \u00b7 Handler",
+    "back": "Task triggered by a change"
+  },
+  {
+    "id": 96,
+    "toolId": 10,
+    "front": "Ansible \u00b7 ansible all --list-hosts",
+    "back": "Preview targets"
+  },
+  {
+    "id": 97,
+    "toolId": 10,
+    "front": "Ansible \u00b7 ansible-doc copy",
+    "back": "Read module arguments"
+  },
+  {
+    "id": 98,
+    "toolId": 10,
+    "front": "Ansible \u00b7 ansible-inventory --graph",
+    "back": "Inspect ansible inventories \u2014 web: web01"
+  },
+  {
+    "id": 99,
+    "toolId": 10,
+    "front": "Ansible \u00b7 ansible web -m ping",
+    "back": "Verify remote access and Python availability on the intended hosts"
+  },
+  {
+    "id": 100,
+    "toolId": 10,
+    "front": "Ansible \u00b7 ansible-playbook site.yml --syntax-check",
+    "back": "Inspect idempotent configuration \u2014 syntax OK"
+  },
+  {
+    "id": 101,
+    "toolId": 10,
+    "front": "Ansible \u00b7 ansible-playbook site.yml --check --diff",
+    "back": "Notify handlers only on real changes and confirm a second run is clean"
+  },
+  {
+    "id": 102,
+    "toolId": 11,
+    "front": "GitHub Actions \u00b7 Runner",
+    "back": "Job execution host"
+  },
+  {
+    "id": 103,
+    "toolId": 11,
+    "front": "GitHub Actions \u00b7 Artifact",
+    "back": "Stored job output"
+  },
+  {
+    "id": 104,
+    "toolId": 11,
+    "front": "GitHub Actions \u00b7 OIDC",
+    "back": "Federated identity protocol"
+  },
+  {
+    "id": 105,
+    "toolId": 11,
+    "front": "GitHub Actions \u00b7 gh run list",
+    "back": "Show workflow history"
+  },
+  {
+    "id": 106,
+    "toolId": 11,
+    "front": "GitHub Actions \u00b7 gh run view 42",
+    "back": "Inspect one run"
+  },
+  {
+    "id": 107,
+    "toolId": 11,
+    "front": "GitHub Actions \u00b7 gh run view --log-failed",
+    "back": "Inspect the first failing step and reproduce it with pinned dependencies"
+  },
+  {
+    "id": 108,
+    "toolId": 11,
+    "front": "GitHub Actions \u00b7 gh workflow list",
+    "back": "Inspect artifact promotion \u2014 release active"
+  },
+  {
+    "id": 109,
+    "toolId": 11,
+    "front": "GitHub Actions \u00b7 gh run download 42 -n bundle",
+    "back": "Verify artifact provenance and digest before approval"
+  },
+  {
+    "id": 110,
+    "toolId": 12,
+    "front": "Jenkins \u00b7 Agent",
+    "back": "Worker executing steps"
+  },
+  {
+    "id": 111,
+    "toolId": 12,
+    "front": "Jenkins \u00b7 Jenkinsfile",
+    "back": "Versioned pipeline definition"
+  },
+  {
+    "id": 112,
+    "toolId": 12,
+    "front": "Jenkins \u00b7 java -version",
+    "back": "Check runtime"
+  },
+  {
+    "id": 113,
+    "toolId": 12,
+    "front": "Jenkins \u00b7 systemctl status jenkins",
+    "back": "Inspect controller service"
+  },
+  {
+    "id": 114,
+    "toolId": 12,
+    "front": "Jenkins \u00b7 cat Jenkinsfile",
+    "back": "Inspect jenkins pipelines \u2014 stage Test runs npm test"
+  },
+  {
+    "id": 115,
+    "toolId": 12,
+    "front": "Jenkins \u00b7 npm ci",
+    "back": "Recreate dependencies from the lock file in a clean workspace"
+  },
+  {
+    "id": 116,
+    "toolId": 12,
+    "front": "Jenkins \u00b7 cat build.log",
+    "back": "Inspect jenkins quality gates \u2014 JUnit report missing"
+  },
+  {
+    "id": 117,
+    "toolId": 12,
+    "front": "Jenkins \u00b7 ls reports",
+    "back": "Publish the correct report glob and block failed tests"
+  },
+  {
+    "id": 118,
+    "toolId": 13,
+    "front": "Azure DevOps Pipelines \u00b7 Stage",
+    "back": "Pipeline execution boundary"
+  },
+  {
+    "id": 119,
+    "toolId": 13,
+    "front": "Azure DevOps Pipelines \u00b7 Environment",
+    "back": "Deployment target with checks"
+  },
+  {
+    "id": 120,
+    "toolId": 13,
+    "front": "Azure DevOps Pipelines \u00b7 az pipelines list",
+    "back": "List definitions"
+  },
+  {
+    "id": 121,
+    "toolId": 13,
+    "front": "Azure DevOps Pipelines \u00b7 az pipelines runs list",
+    "back": "Review executions"
+  },
+  {
+    "id": 122,
+    "toolId": 13,
+    "front": "Azure DevOps Pipelines \u00b7 az pipelines runs show --id 42",
+    "back": "Review environment checks and use an authorized approver"
+  },
+  {
+    "id": 123,
+    "toolId": 14,
+    "front": "AWS \u00b7 EC2",
+    "back": "Virtual compute"
+  },
+  {
+    "id": 124,
+    "toolId": 14,
+    "front": "AWS \u00b7 S3",
+    "back": "Object storage"
+  },
+  {
+    "id": 125,
+    "toolId": 14,
+    "front": "AWS \u00b7 IAM",
+    "back": "Identity and access management"
+  },
+  {
+    "id": 126,
+    "toolId": 14,
+    "front": "AWS \u00b7 VPC",
+    "back": "Isolated virtual network"
+  },
+  {
+    "id": 127,
+    "toolId": 14,
+    "front": "AWS \u00b7 ECS",
+    "back": "Task orchestration"
+  },
+  {
+    "id": 128,
+    "toolId": 14,
+    "front": "AWS \u00b7 EKS",
+    "back": "Managed Kubernetes"
+  },
+  {
+    "id": 129,
+    "toolId": 14,
+    "front": "AWS \u00b7 CloudFormation",
+    "back": "Stack provisioning"
+  },
+  {
+    "id": 130,
+    "toolId": 14,
+    "front": "AWS \u00b7 aws configure list",
+    "back": "Inspect CLI configuration"
+  },
+  {
+    "id": 131,
+    "toolId": 14,
+    "front": "AWS \u00b7 aws sts get-caller-identity",
+    "back": "Verify active principal"
+  },
+  {
+    "id": 132,
+    "toolId": 14,
+    "front": "AWS \u00b7 aws s3 ls s3://lab-artifacts/",
+    "back": "Check the account, prefix and region before changing permissions"
+  },
+  {
+    "id": 133,
+    "toolId": 14,
+    "front": "AWS \u00b7 aws ec2 describe-route-tables",
+    "back": "Inspect iam and vpc routing \u2014 private subnet has local route only"
+  },
+  {
+    "id": 134,
+    "toolId": 14,
+    "front": "AWS \u00b7 aws ec2 describe-vpc-endpoints",
+    "back": "Check the S3 gateway endpoint route and endpoint policy"
+  },
+  {
+    "id": 135,
+    "toolId": 14,
+    "front": "AWS \u00b7 aws cloudformation describe-stacks",
+    "back": "Inspect ecs, eks and cloudformation \u2014 UPDATE_ROLLBACK_COMPLETE"
+  },
+  {
+    "id": 136,
+    "toolId": 14,
+    "front": "AWS \u00b7 aws cloudformation describe-stack-events",
+    "back": "Find the first resource failure and check service events before retrying"
+  },
+  {
+    "id": 137,
+    "toolId": 15,
+    "front": "Azure \u00b7 VM",
+    "back": "Virtual machine"
+  },
+  {
+    "id": 138,
+    "toolId": 15,
+    "front": "Azure \u00b7 Storage",
+    "back": "Blob and file services"
+  },
+  {
+    "id": 139,
+    "toolId": 15,
+    "front": "Azure \u00b7 Entra ID",
+    "back": "Identity directory"
+  },
+  {
+    "id": 140,
+    "toolId": 15,
+    "front": "Azure \u00b7 VNet",
+    "back": "Private network"
+  },
+  {
+    "id": 141,
+    "toolId": 15,
+    "front": "Azure \u00b7 AKS",
+    "back": "Managed Kubernetes"
+  },
+  {
+    "id": 142,
+    "toolId": 15,
+    "front": "Azure \u00b7 ARM",
+    "back": "Resource management API"
+  },
+  {
+    "id": 143,
+    "toolId": 15,
+    "front": "Azure \u00b7 Bicep",
+    "back": "Declarative language for ARM"
+  },
+  {
+    "id": 144,
+    "toolId": 15,
+    "front": "Azure \u00b7 az account list",
+    "back": "Inspect subscriptions"
+  },
+  {
+    "id": 145,
+    "toolId": 15,
+    "front": "Azure \u00b7 az group list",
+    "back": "Inspect resource groups"
+  },
+  {
+    "id": 146,
+    "toolId": 15,
+    "front": "Azure \u00b7 az account show",
+    "back": "Inspect azure identity and networking \u2014 Subscription lab"
+  },
+  {
+    "id": 147,
+    "toolId": 15,
+    "front": "Azure \u00b7 az role assignment list --all",
+    "back": "Check principal, scope and role before requesting least privilege"
+  },
+  {
+    "id": 148,
+    "toolId": 15,
+    "front": "Azure \u00b7 az bicep build --file main.bicep",
+    "back": "Review generated resources and pricing without creating a cluster"
+  },
+  {
+    "id": 149,
+    "toolId": 16,
+    "front": "Prometheus \u00b7 Scrape",
+    "back": "Periodic metric collection"
+  },
+  {
+    "id": 150,
+    "toolId": 16,
+    "front": "Prometheus \u00b7 PromQL",
+    "back": "Metric query language"
+  },
+  {
+    "id": 151,
+    "toolId": 16,
+    "front": "Prometheus \u00b7 promtool check rules alerts.yml",
+    "back": "Validate alerts"
+  },
+  {
+    "id": 152,
+    "toolId": 16,
+    "front": "Prometheus \u00b7 promtool check config prometheus.yml",
+    "back": "Validate scrape settings"
+  },
+  {
+    "id": 153,
+    "toolId": 16,
+    "front": "Prometheus \u00b7 curl localhost:9090/api/v1/targets",
+    "back": "Inspect scrape health, dashboard time range and matching log timestamps"
+  },
+  {
+    "id": 154,
+    "toolId": 17,
+    "front": "Grafana \u00b7 Panel",
+    "back": "Individual visualization"
+  },
+  {
+    "id": 155,
+    "toolId": 17,
+    "front": "Grafana \u00b7 Data source",
+    "back": "Backend query connection"
+  },
+  {
+    "id": 156,
+    "toolId": 17,
+    "front": "Grafana \u00b7 curl localhost:3000/api/health",
+    "back": "Check backend health"
+  },
+  {
+    "id": 157,
+    "toolId": 17,
+    "front": "Grafana \u00b7 grafana cli plugins ls",
+    "back": "List plugins"
+  },
+  {
+    "id": 158,
+    "toolId": 18,
+    "front": "ELK Stack \u00b7 Elasticsearch",
+    "back": "Search index"
+  },
+  {
+    "id": 159,
+    "toolId": 18,
+    "front": "ELK Stack \u00b7 Logstash",
+    "back": "Event processing pipeline"
+  },
+  {
+    "id": 160,
+    "toolId": 18,
+    "front": "ELK Stack \u00b7 Kibana",
+    "back": "Search and visualization UI"
+  },
+  {
+    "id": 161,
+    "toolId": 18,
+    "front": "ELK Stack \u00b7 curl localhost:9200/_cluster/health",
+    "back": "Check lab cluster health"
+  },
+  {
+    "id": 162,
+    "toolId": 18,
+    "front": "ELK Stack \u00b7 curl localhost:9200/_cat/indices",
+    "back": "Inspect lab indices"
+  },
+  {
+    "id": 163,
+    "toolId": 18,
+    "front": "ELK Stack \u00b7 curl localhost:9200/_cat/shards",
+    "back": "Inspect unassigned replicas and restore node capacity"
+  },
+  {
+    "id": 164,
+    "toolId": 19,
+    "front": "Vault \u00b7 Lease",
+    "back": "Time-bound secret grant"
+  },
+  {
+    "id": 165,
+    "toolId": 19,
+    "front": "Vault \u00b7 Policy",
+    "back": "Path capability rules"
+  },
+  {
+    "id": 166,
+    "toolId": 19,
+    "front": "Vault \u00b7 KV",
+    "back": "Key value secrets engine"
+  },
+  {
+    "id": 167,
+    "toolId": 19,
+    "front": "Vault \u00b7 vault status",
+    "back": "Check seal state"
+  },
+  {
+    "id": 168,
+    "toolId": 19,
+    "front": "Vault \u00b7 vault secrets list",
+    "back": "List enabled mounts"
+  },
+  {
+    "id": 169,
+    "toolId": 19,
+    "front": "Vault \u00b7 vault token capabilities secret/data/app",
+    "back": "Check the assigned policy, mount version and token lifetime without printing secrets"
+  }
+]

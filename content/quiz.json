@@ -1,0 +1,1562 @@
+[
+  {
+    "id": 1,
+    "dayId": 1,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? Permission denied when launching the release script",
+        "choices": [
+          "cat deploy.sh",
+          "ls -l deploy.sh",
+          "python -m pip check",
+          "df -h /var"
+        ],
+        "correct": 1,
+        "explanation": "Execution requires the execute bit and traversal rights on parent directories. Grant only the owner execution and verify the mount permits execution."
+      },
+      {
+        "prompt": "What is the recommended response after observing -rw-r----- deploy.sh?",
+        "choices": [
+          "Inspect connection timing, routes and firewall rules before changing DNS",
+          "Stage the intended file and inspect git diff --cached",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Use the same virtual environment for installation and execution"
+        ],
+        "correct": 2,
+        "explanation": "Execution requires the execute bit and traversal rights on parent directories. Grant only the owner execution and verify the mount permits execution."
+      },
+      {
+        "prompt": "Which principle explains linux permissions?",
+        "choices": [
+          "A full filesystem blocks writes even when CPU is idle",
+          "Name resolution and transport connectivity are independent checks",
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "The index selects the exact changes included in the next commit"
+        ],
+        "correct": 2,
+        "explanation": "Execution requires the execute bit and traversal rights on parent directories. Grant only the owner execution and verify the mount permits execution."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "dayId": 2,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? The application stops writing audit logs",
+        "choices": [
+          "ls -l deploy.sh",
+          "df -h /var",
+          "python -m pip check",
+          "git status --short"
+        ],
+        "correct": 1,
+        "explanation": "A full filesystem blocks writes even when CPU is idle. Locate growth, rotate logs and check for deleted open files."
+      },
+      {
+        "prompt": "What is the recommended response after observing /var 98% used?",
+        "choices": [
+          "Inspect connection timing, routes and firewall rules before changing DNS",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Use the same virtual environment for installation and execution",
+          "Locate growth, rotate logs and check for deleted open files"
+        ],
+        "correct": 3,
+        "explanation": "A full filesystem blocks writes even when CPU is idle. Locate growth, rotate logs and check for deleted open files."
+      },
+      {
+        "prompt": "Which principle explains processes and disk pressure?",
+        "choices": [
+          "A full filesystem blocks writes even when CPU is idle",
+          "A pipeline normally reports the final command status",
+          "An isolated environment keeps dependencies separate from system packages",
+          "Name resolution and transport connectivity are independent checks"
+        ],
+        "correct": 0,
+        "explanation": "A full filesystem blocks writes even when CPU is idle. Locate growth, rotate logs and check for deleted open files."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "dayId": 3,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? DNS resolves but requests time out",
+        "choices": [
+          "getent hosts api.internal",
+          "cat deploy.sh",
+          "ls -l deploy.sh",
+          "git status --short"
+        ],
+        "correct": 0,
+        "explanation": "Name resolution and transport connectivity are independent checks. Inspect connection timing, routes and firewall rules before changing DNS."
+      },
+      {
+        "prompt": "What is the recommended response after observing 10.0.0.8 api.internal?",
+        "choices": [
+          "Propagate a failed pipeline stage and handle nonzero exit codes",
+          "Inspect connection timing, routes and firewall rules before changing DNS",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Use the same virtual environment for installation and execution"
+        ],
+        "correct": 1,
+        "explanation": "Name resolution and transport connectivity are independent checks. Inspect connection timing, routes and firewall rules before changing DNS."
+      },
+      {
+        "prompt": "Which principle explains dns and tcp reachability?",
+        "choices": [
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "The index selects the exact changes included in the next commit",
+          "Name resolution and transport connectivity are independent checks",
+          "A pipeline normally reports the final command status"
+        ],
+        "correct": 2,
+        "explanation": "Name resolution and transport connectivity are independent checks. Inspect connection timing, routes and firewall rules before changing DNS."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "dayId": 4,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A fix is missing from the staged diff",
+        "choices": [
+          "cat deploy.sh",
+          "getent hosts api.internal",
+          "ls -l deploy.sh",
+          "git status --short"
+        ],
+        "correct": 3,
+        "explanation": "The index selects the exact changes included in the next commit. Stage the intended file and inspect git diff --cached."
+      },
+      {
+        "prompt": "What is the recommended response after observing  M app.py?",
+        "choices": [
+          "Grant only the owner execution and verify the mount permits execution",
+          "Inspect connection timing, routes and firewall rules before changing DNS",
+          "Stage the intended file and inspect git diff --cached",
+          "Propagate a failed pipeline stage and handle nonzero exit codes"
+        ],
+        "correct": 2,
+        "explanation": "The index selects the exact changes included in the next commit. Stage the intended file and inspect git diff --cached."
+      },
+      {
+        "prompt": "Which principle explains git snapshots?",
+        "choices": [
+          "Name resolution and transport connectivity are independent checks",
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "The index selects the exact changes included in the next commit",
+          "Revert records an inverse change while preserving shared history"
+        ],
+        "correct": 2,
+        "explanation": "The index selects the exact changes included in the next commit. Stage the intended file and inspect git diff --cached."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "dayId": 5,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A failed build reports success",
+        "choices": [
+          "df -h /var",
+          "cat deploy.sh",
+          "ls -l deploy.sh",
+          "python -m pip check"
+        ],
+        "correct": 1,
+        "explanation": "A pipeline normally reports the final command status. Propagate a failed pipeline stage and handle nonzero exit codes."
+      },
+      {
+        "prompt": "What is the recommended response after observing build \u23ae tee build.log?",
+        "choices": [
+          "Inspect connection timing, routes and firewall rules before changing DNS",
+          "Stage the intended file and inspect git diff --cached",
+          "Propagate a failed pipeline stage and handle nonzero exit codes",
+          "Locate growth, rotate logs and check for deleted open files"
+        ],
+        "correct": 2,
+        "explanation": "A pipeline normally reports the final command status. Propagate a failed pipeline stage and handle nonzero exit codes."
+      },
+      {
+        "prompt": "Which principle explains bash failure handling?",
+        "choices": [
+          "An isolated environment keeps dependencies separate from system packages",
+          "Name resolution and transport connectivity are independent checks",
+          "The index selects the exact changes included in the next commit",
+          "A pipeline normally reports the final command status"
+        ],
+        "correct": 3,
+        "explanation": "A pipeline normally reports the final command status. Propagate a failed pipeline stage and handle nonzero exit codes."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "dayId": 6,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A scheduled inventory job cannot import requests",
+        "choices": [
+          "python -m json.tool hosts.json",
+          "git status --short",
+          "python -m pip check",
+          "ls -l deploy.sh"
+        ],
+        "correct": 2,
+        "explanation": "An isolated environment keeps dependencies separate from system packages. Use the same virtual environment for installation and execution."
+      },
+      {
+        "prompt": "What is the recommended response after observing requests missing?",
+        "choices": [
+          "Use the same virtual environment for installation and execution",
+          "Stage the intended file and inspect git diff --cached",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Reject invalid records, report the failing field and preserve the previous inventory"
+        ],
+        "correct": 0,
+        "explanation": "An isolated environment keeps dependencies separate from system packages. Use the same virtual environment for installation and execution."
+      },
+      {
+        "prompt": "Which principle explains python automation?",
+        "choices": [
+          "A full filesystem blocks writes even when CPU is idle",
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "An isolated environment keeps dependencies separate from system packages",
+          "Name resolution and transport connectivity are independent checks"
+        ],
+        "correct": 2,
+        "explanation": "An isolated environment keeps dependencies separate from system packages. Use the same virtual environment for installation and execution."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "dayId": 7,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? Inventory generation returned malformed JSON",
+        "choices": [
+          "ls -l deploy.sh",
+          "python -m json.tool hosts.json",
+          "df -h /var",
+          "python -m pip check"
+        ],
+        "correct": 1,
+        "explanation": "Structured input must be validated before automation mutates hosts. Reject invalid records, report the failing field and preserve the previous inventory."
+      },
+      {
+        "prompt": "What is the recommended response after observing Expecting value at line 2?",
+        "choices": [
+          "Stage the intended file and inspect git diff --cached",
+          "Reject invalid records, report the failing field and preserve the previous inventory",
+          "Locate growth, rotate logs and check for deleted open files",
+          "Grant only the owner execution and verify the mount permits execution"
+        ],
+        "correct": 1,
+        "explanation": "Structured input must be validated before automation mutates hosts. Reject invalid records, report the failing field and preserve the previous inventory."
+      },
+      {
+        "prompt": "Which principle explains parsing service inventory?",
+        "choices": [
+          "A full filesystem blocks writes even when CPU is idle",
+          "Structured input must be validated before automation mutates hosts",
+          "The index selects the exact changes included in the next commit",
+          "Name resolution and transport connectivity are independent checks"
+        ],
+        "correct": 1,
+        "explanation": "Structured input must be validated before automation mutates hosts. Reject invalid records, report the failing field and preserve the previous inventory."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "dayId": 8,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A merged release breaks checkout",
+        "choices": [
+          "df -h /var",
+          "cat deploy.sh",
+          "ls -l deploy.sh",
+          "git log --oneline"
+        ],
+        "correct": 3,
+        "explanation": "Revert records an inverse change while preserving shared history. Review the inverse patch and run regression tests before promoting."
+      },
+      {
+        "prompt": "What is the recommended response after observing a18bc52 faulty release?",
+        "choices": [
+          "Stage the intended file and inspect git diff --cached",
+          "Inspect connection timing, routes and firewall rules before changing DNS",
+          "Locate growth, rotate logs and check for deleted open files",
+          "Review the inverse patch and run regression tests before promoting"
+        ],
+        "correct": 3,
+        "explanation": "Revert records an inverse change while preserving shared history. Review the inverse patch and run regression tests before promoting."
+      },
+      {
+        "prompt": "Which principle explains safe rollback on a shared branch?",
+        "choices": [
+          "Name resolution and transport connectivity are independent checks",
+          "Revert records an inverse change while preserving shared history",
+          "The index selects the exact changes included in the next commit",
+          "A full filesystem blocks writes even when CPU is idle"
+        ],
+        "correct": 1,
+        "explanation": "Revert records an inverse change while preserving shared history. Review the inverse patch and run regression tests before promoting."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "dayId": 9,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A new site has no tagged build",
+        "choices": [
+          "cat Dockerfile",
+          "docker logs web",
+          "df -h /var",
+          "docker inspect worker"
+        ],
+        "correct": 0,
+        "explanation": "An image combines cached filesystem layers with runtime metadata. Build from a small context and identify the artifact with a unique tag."
+      },
+      {
+        "prompt": "What is the recommended response after observing FROM nginx:alpine?",
+        "choices": [
+          "Verify the correct endpoint and recreate the container with a matching probe",
+          "Build from a small context and identify the artifact with a unique tag",
+          "Verify required file access and set USER in the final stage",
+          "Grant only the owner execution and verify the mount permits execution"
+        ],
+        "correct": 1,
+        "explanation": "An image combines cached filesystem layers with runtime metadata. Build from a small context and identify the artifact with a unique tag."
+      },
+      {
+        "prompt": "Which principle explains docker image layers?",
+        "choices": [
+          "An image combines cached filesystem layers with runtime metadata",
+          "Published ports map host traffic to the service port inside the container",
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "A full filesystem blocks writes even when CPU is idle"
+        ],
+        "correct": 0,
+        "explanation": "An image combines cached filesystem layers with runtime metadata. Build from a small context and identify the artifact with a unique tag."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "dayId": 10,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? The site responds but the health probe fails",
+        "choices": [
+          "docker logs web",
+          "docker inspect db",
+          "ls -l deploy.sh",
+          "df -h /var"
+        ],
+        "correct": 0,
+        "explanation": "Published ports map host traffic to the service port inside the container. Verify the correct endpoint and recreate the container with a matching probe."
+      },
+      {
+        "prompt": "What is the recommended response after observing probe /bad returned 404?",
+        "choices": [
+          "Build from a small context and identify the artifact with a unique tag",
+          "Verify the correct endpoint and recreate the container with a matching probe",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Locate growth, rotate logs and check for deleted open files"
+        ],
+        "correct": 1,
+        "explanation": "Published ports map host traffic to the service port inside the container. Verify the correct endpoint and recreate the container with a matching probe."
+      },
+      {
+        "prompt": "Which principle explains port mapping and health checks?",
+        "choices": [
+          "An image combines cached filesystem layers with runtime metadata",
+          "Published ports map host traffic to the service port inside the container",
+          "A full filesystem blocks writes even when CPU is idle",
+          "Execution requires the execute bit and traversal rights on parent directories"
+        ],
+        "correct": 1,
+        "explanation": "Published ports map host traffic to the service port inside the container. Verify the correct endpoint and recreate the container with a matching probe."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "dayId": 11,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A disposable database loses records after recreation",
+        "choices": [
+          "cat Dockerfile",
+          "docker inspect worker",
+          "docker inspect db",
+          "docker logs web"
+        ],
+        "correct": 2,
+        "explanation": "Container writable layers disappear on replacement. Mount the named volume at the data directory and test restore separately."
+      },
+      {
+        "prompt": "What is the recommended response after observing Mounts empty?",
+        "choices": [
+          "Locate growth, rotate logs and check for deleted open files",
+          "Verify the correct endpoint and recreate the container with a matching probe",
+          "Mount the named volume at the data directory and test restore separately",
+          "Verify required file access and set USER in the final stage"
+        ],
+        "correct": 2,
+        "explanation": "Container writable layers disappear on replacement. Mount the named volume at the data directory and test restore separately."
+      },
+      {
+        "prompt": "Which principle explains persistent docker volumes?",
+        "choices": [
+          "Container writable layers disappear on replacement",
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "An image combines cached filesystem layers with runtime metadata",
+          "A full filesystem blocks writes even when CPU is idle"
+        ],
+        "correct": 0,
+        "explanation": "Container writable layers disappear on replacement. Mount the named volume at the data directory and test restore separately."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "dayId": 12,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? API cannot reach the database service",
+        "choices": [
+          "docker compose ps",
+          "git status --short",
+          "df -h /var",
+          "docker compose config"
+        ],
+        "correct": 3,
+        "explanation": "Each service has its own loopback interface on a Compose network. Use the service name and internal port for container traffic."
+      },
+      {
+        "prompt": "What is the recommended response after observing DB_HOST=localhost?",
+        "choices": [
+          "Stage the intended file and inspect git diff --cached",
+          "Gate startup on a database health check and add retry backoff",
+          "Inspect connection timing, routes and firewall rules before changing DNS",
+          "Use the service name and internal port for container traffic"
+        ],
+        "correct": 3,
+        "explanation": "Each service has its own loopback interface on a Compose network. Use the service name and internal port for container traffic."
+      },
+      {
+        "prompt": "Which principle explains compose service discovery?",
+        "choices": [
+          "Process startup does not guarantee application readiness",
+          "Each service has its own loopback interface on a Compose network",
+          "Name resolution and transport connectivity are independent checks",
+          "Execution requires the execute bit and traversal rights on parent directories"
+        ],
+        "correct": 1,
+        "explanation": "Each service has its own loopback interface on a Compose network. Use the service name and internal port for container traffic."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "dayId": 13,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? API exits during cold start",
+        "choices": [
+          "ls -l deploy.sh",
+          "df -h /var",
+          "getent hosts api.internal",
+          "docker compose ps"
+        ],
+        "correct": 3,
+        "explanation": "Process startup does not guarantee application readiness. Gate startup on a database health check and add retry backoff."
+      },
+      {
+        "prompt": "What is the recommended response after observing db starting, api exited?",
+        "choices": [
+          "Use the service name and internal port for container traffic",
+          "Gate startup on a database health check and add retry backoff",
+          "Stage the intended file and inspect git diff --cached",
+          "Locate growth, rotate logs and check for deleted open files"
+        ],
+        "correct": 1,
+        "explanation": "Process startup does not guarantee application readiness. Gate startup on a database health check and add retry backoff."
+      },
+      {
+        "prompt": "Which principle explains compose startup order?",
+        "choices": [
+          "A full filesystem blocks writes even when CPU is idle",
+          "The index selects the exact changes included in the next commit",
+          "Name resolution and transport connectivity are independent checks",
+          "Process startup does not guarantee application readiness"
+        ],
+        "correct": 3,
+        "explanation": "Process startup does not guarantee application readiness. Gate startup on a database health check and add retry backoff."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "dayId": 14,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? Image policy blocks the worker",
+        "choices": [
+          "ls -l deploy.sh",
+          "df -h /var",
+          "docker inspect worker",
+          "cat Dockerfile"
+        ],
+        "correct": 2,
+        "explanation": "A non-root runtime limits the impact of application compromise. Verify required file access and set USER in the final stage."
+      },
+      {
+        "prompt": "What is the recommended response after observing User=root?",
+        "choices": [
+          "Grant only the owner execution and verify the mount permits execution",
+          "Locate growth, rotate logs and check for deleted open files",
+          "Verify required file access and set USER in the final stage",
+          "Verify the correct endpoint and recreate the container with a matching probe"
+        ],
+        "correct": 2,
+        "explanation": "A non-root runtime limits the impact of application compromise. Verify required file access and set USER in the final stage."
+      },
+      {
+        "prompt": "Which principle explains container security?",
+        "choices": [
+          "An image combines cached filesystem layers with runtime metadata",
+          "A full filesystem blocks writes even when CPU is idle",
+          "Container writable layers disappear on replacement",
+          "A non-root runtime limits the impact of application compromise"
+        ],
+        "correct": 3,
+        "explanation": "A non-root runtime limits the impact of application compromise. Verify required file access and set USER in the final stage."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "dayId": 15,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A new pod remains unscheduled",
+        "choices": [
+          "kubectl get pods",
+          "kubectl get deployments",
+          "kubectl get pod web",
+          "kubectl get endpoints api"
+        ],
+        "correct": 0,
+        "explanation": "The scheduler matches resource requests against allocatable capacity. Inspect scheduling events and adjust requests or available capacity."
+      },
+      {
+        "prompt": "What is the recommended response after observing api-7 Pending?",
+        "choices": [
+          "Inspect scheduling events and adjust requests or available capacity",
+          "Inspect the previous process and allow startup time with a startup probe",
+          "Align selectors with pod labels and check readiness",
+          "Restore a known good revision after checking database compatibility"
+        ],
+        "correct": 0,
+        "explanation": "The scheduler matches resource requests against allocatable capacity. Inspect scheduling events and adjust requests or available capacity."
+      },
+      {
+        "prompt": "Which principle explains pods and reconciliation?",
+        "choices": [
+          "Readiness removes traffic while liveness can restart the container",
+          "Good incident responses separate impact, mitigation and root cause",
+          "A rolling update keeps old replicas until replacements become ready",
+          "The scheduler matches resource requests against allocatable capacity"
+        ],
+        "correct": 3,
+        "explanation": "The scheduler matches resource requests against allocatable capacity. Inspect scheduling events and adjust requests or available capacity."
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "dayId": 16,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? Error rate rises during a rollout",
+        "choices": [
+          "kubectl rollout status deployment/api",
+          "kubectl get deployments",
+          "kubectl describe pod worker",
+          "kubectl get pod web"
+        ],
+        "correct": 0,
+        "explanation": "A rolling update keeps old replicas until replacements become ready. Restore a known good revision after checking database compatibility."
+      },
+      {
+        "prompt": "What is the recommended response after observing ProgressDeadlineExceeded?",
+        "choices": [
+          "Inspect scheduling events and adjust requests or available capacity",
+          "Correlate the release with errors, mitigate safely and verify recovery with user metrics",
+          "Inspect the previous process and allow startup time with a startup probe",
+          "Restore a known good revision after checking database compatibility"
+        ],
+        "correct": 3,
+        "explanation": "A rolling update keeps old replicas until replacements become ready. Restore a known good revision after checking database compatibility."
+      },
+      {
+        "prompt": "Which principle explains deployment rollouts?",
+        "choices": [
+          "Good incident responses separate impact, mitigation and root cause",
+          "The scheduler matches resource requests against allocatable capacity",
+          "A referenced ConfigMap must exist in the workload namespace",
+          "A rolling update keeps old replicas until replacements become ready"
+        ],
+        "correct": 3,
+        "explanation": "A rolling update keeps old replicas until replacements become ready. Restore a known good revision after checking database compatibility."
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "dayId": 17,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? The gateway reports no upstreams",
+        "choices": [
+          "kubectl describe pod worker",
+          "kubectl get endpoints api",
+          "kubectl rollout status deployment/api",
+          "kubectl get deployments"
+        ],
+        "correct": 1,
+        "explanation": "Services discover ready pods through label selectors. Align selectors with pod labels and check readiness."
+      },
+      {
+        "prompt": "What is the recommended response after observing none?",
+        "choices": [
+          "Align selectors with pod labels and check readiness",
+          "Restore the reviewed configuration and keep credentials separate",
+          "Correlate the release with errors, mitigate safely and verify recovery with user metrics",
+          "Inspect the previous process and allow startup time with a startup probe"
+        ],
+        "correct": 0,
+        "explanation": "Services discover ready pods through label selectors. Align selectors with pod labels and check readiness."
+      },
+      {
+        "prompt": "Which principle explains services and selectors?",
+        "choices": [
+          "A rolling update keeps old replicas until replacements become ready",
+          "Services discover ready pods through label selectors",
+          "Readiness removes traffic while liveness can restart the container",
+          "A referenced ConfigMap must exist in the workload namespace"
+        ],
+        "correct": 1,
+        "explanation": "Services discover ready pods through label selectors. Align selectors with pod labels and check readiness."
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "dayId": 18,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? Worker fails before startup",
+        "choices": [
+          "kubectl get pods",
+          "kubectl get pod web",
+          "kubectl get endpoints api",
+          "kubectl describe pod worker"
+        ],
+        "correct": 3,
+        "explanation": "A referenced ConfigMap must exist in the workload namespace. Restore the reviewed configuration and keep credentials separate."
+      },
+      {
+        "prompt": "What is the recommended response after observing configmap app missing?",
+        "choices": [
+          "Restore a known good revision after checking database compatibility",
+          "Correlate the release with errors, mitigate safely and verify recovery with user metrics",
+          "Align selectors with pod labels and check readiness",
+          "Restore the reviewed configuration and keep credentials separate"
+        ],
+        "correct": 3,
+        "explanation": "A referenced ConfigMap must exist in the workload namespace. Restore the reviewed configuration and keep credentials separate."
+      },
+      {
+        "prompt": "Which principle explains configmaps and secrets?",
+        "choices": [
+          "Good incident responses separate impact, mitigation and root cause",
+          "Services discover ready pods through label selectors",
+          "A referenced ConfigMap must exist in the workload namespace",
+          "Readiness removes traffic while liveness can restart the container"
+        ],
+        "correct": 2,
+        "explanation": "A referenced ConfigMap must exist in the workload namespace. Restore the reviewed configuration and keep credentials separate."
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "dayId": 19,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? Slow startup triggers repeated restarts",
+        "choices": [
+          "kubectl get pods",
+          "kubectl get endpoints api",
+          "kubectl get pod web",
+          "kubectl get deployments"
+        ],
+        "correct": 2,
+        "explanation": "Readiness removes traffic while liveness can restart the container. Inspect the previous process and allow startup time with a startup probe."
+      },
+      {
+        "prompt": "What is the recommended response after observing CrashLoopBackOff?",
+        "choices": [
+          "Correlate the release with errors, mitigate safely and verify recovery with user metrics",
+          "Restore a known good revision after checking database compatibility",
+          "Inspect the previous process and allow startup time with a startup probe",
+          "Align selectors with pod labels and check readiness"
+        ],
+        "correct": 2,
+        "explanation": "Readiness removes traffic while liveness can restart the container. Inspect the previous process and allow startup time with a startup probe."
+      },
+      {
+        "prompt": "Which principle explains probes and restarts?",
+        "choices": [
+          "The scheduler matches resource requests against allocatable capacity",
+          "A referenced ConfigMap must exist in the workload namespace",
+          "A rolling update keeps old replicas until replacements become ready",
+          "Readiness removes traffic while liveness can restart the container"
+        ],
+        "correct": 3,
+        "explanation": "Readiness removes traffic while liveness can restart the container. Inspect the previous process and allow startup time with a startup probe."
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "dayId": 20,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? Release validation fails before deployment",
+        "choices": [
+          "getent hosts api.internal",
+          "helm lint chart",
+          "git status --short",
+          "df -h /var"
+        ],
+        "correct": 1,
+        "explanation": "Templates combine chart defaults with environment overrides. Render overrides locally and review generated manifests."
+      },
+      {
+        "prompt": "What is the recommended response after observing missing required value image.tag?",
+        "choices": [
+          "Locate growth, rotate logs and check for deleted open files",
+          "Stage the intended file and inspect git diff --cached",
+          "Inspect connection timing, routes and firewall rules before changing DNS",
+          "Render overrides locally and review generated manifests"
+        ],
+        "correct": 3,
+        "explanation": "Templates combine chart defaults with environment overrides. Render overrides locally and review generated manifests."
+      },
+      {
+        "prompt": "Which principle explains helm templates?",
+        "choices": [
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "Templates combine chart defaults with environment overrides",
+          "Name resolution and transport connectivity are independent checks",
+          "Helm stores release revisions for controlled rollback"
+        ],
+        "correct": 1,
+        "explanation": "Templates combine chart defaults with environment overrides. Render overrides locally and review generated manifests."
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "dayId": 21,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A chart upgrade changed the wrong port",
+        "choices": [
+          "git status --short",
+          "helm history api",
+          "helm lint chart",
+          "ls -l deploy.sh"
+        ],
+        "correct": 1,
+        "explanation": "Helm stores release revisions for controlled rollback. Check hooks and persistent data compatibility before rollback."
+      },
+      {
+        "prompt": "What is the recommended response after observing revision 3 failed, revision 2 deployed?",
+        "choices": [
+          "Check hooks and persistent data compatibility before rollback",
+          "Stage the intended file and inspect git diff --cached",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Render overrides locally and review generated manifests"
+        ],
+        "correct": 0,
+        "explanation": "Helm stores release revisions for controlled rollback. Check hooks and persistent data compatibility before rollback."
+      },
+      {
+        "prompt": "Which principle explains helm release recovery?",
+        "choices": [
+          "A full filesystem blocks writes even when CPU is idle",
+          "Helm stores release revisions for controlled rollback",
+          "Templates combine chart defaults with environment overrides",
+          "Name resolution and transport connectivity are independent checks"
+        ],
+        "correct": 1,
+        "explanation": "Helm stores release revisions for controlled rollback. Check hooks and persistent data compatibility before rollback."
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "dayId": 22,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A clean runner lacks provider plugins",
+        "choices": [
+          "ls -l deploy.sh",
+          "terraform fmt -check",
+          "terraform state list",
+          "terraform version"
+        ],
+        "correct": 3,
+        "explanation": "Initialization installs providers and configures the backend. Commit the dependency lock file and review provider changes."
+      },
+      {
+        "prompt": "What is the recommended response after observing Terraform v1.11.0?",
+        "choices": [
+          "Review drift before choosing to reconcile code or restore configuration",
+          "Document the plan, artifact digest, smoke test and recovery procedure",
+          "Commit the dependency lock file and review provider changes",
+          "Locate growth, rotate logs and check for deleted open files"
+        ],
+        "correct": 2,
+        "explanation": "Initialization installs providers and configures the backend. Commit the dependency lock file and review provider changes."
+      },
+      {
+        "prompt": "Which principle explains terraform initialization?",
+        "choices": [
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "Initialization installs providers and configures the backend",
+          "Validation checks configuration consistency while a plan compares desired and actual resources",
+          "State maps resource addresses to real objects and requires exclusive writes"
+        ],
+        "correct": 1,
+        "explanation": "Initialization installs providers and configures the backend. Commit the dependency lock file and review provider changes."
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "dayId": 23,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A reviewer needs the exact proposed changes",
+        "choices": [
+          "terraform version",
+          "terraform fmt -check",
+          "terraform state list",
+          "terraform validate"
+        ],
+        "correct": 3,
+        "explanation": "Validation checks configuration consistency while a plan compares desired and actual resources. Inspect replacement actions and protect saved plans as sensitive artifacts."
+      },
+      {
+        "prompt": "What is the recommended response after observing Success?",
+        "choices": [
+          "Document the plan, artifact digest, smoke test and recovery procedure",
+          "Review drift before choosing to reconcile code or restore configuration",
+          "Inspect replacement actions and protect saved plans as sensitive artifacts",
+          "Grant only the owner execution and verify the mount permits execution"
+        ],
+        "correct": 2,
+        "explanation": "Validation checks configuration consistency while a plan compares desired and actual resources. Inspect replacement actions and protect saved plans as sensitive artifacts."
+      },
+      {
+        "prompt": "Which principle explains reviewing infrastructure changes?",
+        "choices": [
+          "Initialization installs providers and configures the backend",
+          "Validation checks configuration consistency while a plan compares desired and actual resources",
+          "A full filesystem blocks writes even when CPU is idle",
+          "A release needs reproducible infrastructure and a tested rollback path"
+        ],
+        "correct": 1,
+        "explanation": "Validation checks configuration consistency while a plan compares desired and actual resources. Inspect replacement actions and protect saved plans as sensitive artifacts."
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "dayId": 24,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? Manual edits cause drift",
+        "choices": [
+          "terraform fmt -check",
+          "terraform state list",
+          "df -h /var",
+          "ls -l deploy.sh"
+        ],
+        "correct": 1,
+        "explanation": "State maps resource addresses to real objects and requires exclusive writes. Review drift before choosing to reconcile code or restore configuration."
+      },
+      {
+        "prompt": "What is the recommended response after observing aws_instance.api?",
+        "choices": [
+          "Grant only the owner execution and verify the mount permits execution",
+          "Review drift before choosing to reconcile code or restore configuration",
+          "Commit the dependency lock file and review provider changes",
+          "Locate growth, rotate logs and check for deleted open files"
+        ],
+        "correct": 1,
+        "explanation": "State maps resource addresses to real objects and requires exclusive writes. Review drift before choosing to reconcile code or restore configuration."
+      },
+      {
+        "prompt": "Which principle explains remote state and drift?",
+        "choices": [
+          "A release needs reproducible infrastructure and a tested rollback path",
+          "Validation checks configuration consistency while a plan compares desired and actual resources",
+          "State maps resource addresses to real objects and requires exclusive writes",
+          "Execution requires the execute bit and traversal rights on parent directories"
+        ],
+        "correct": 2,
+        "explanation": "State maps resource addresses to real objects and requires exclusive writes. Review drift before choosing to reconcile code or restore configuration."
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "dayId": 25,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? The operator cannot confirm web host connectivity",
+        "choices": [
+          "ansible-playbook site.yml --syntax-check",
+          "git status --short",
+          "ansible-inventory --graph",
+          "df -h /var"
+        ],
+        "correct": 2,
+        "explanation": "Inventory groups define the target scope of a play. Verify remote access and Python availability on the intended hosts."
+      },
+      {
+        "prompt": "What is the recommended response after observing web: web01?",
+        "choices": [
+          "Verify remote access and Python availability on the intended hosts",
+          "Inspect connection timing, routes and firewall rules before changing DNS",
+          "Stage the intended file and inspect git diff --cached",
+          "Notify handlers only on real changes and confirm a second run is clean"
+        ],
+        "correct": 0,
+        "explanation": "Inventory groups define the target scope of a play. Verify remote access and Python availability on the intended hosts."
+      },
+      {
+        "prompt": "Which principle explains ansible inventories?",
+        "choices": [
+          "A full filesystem blocks writes even when CPU is idle",
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "Inventory groups define the target scope of a play",
+          "Name resolution and transport connectivity are independent checks"
+        ],
+        "correct": 2,
+        "explanation": "Inventory groups define the target scope of a play. Verify remote access and Python availability on the intended hosts."
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "dayId": 26,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? Every run restarts the service",
+        "choices": [
+          "git status --short",
+          "df -h /var",
+          "ansible-playbook site.yml --syntax-check",
+          "getent hosts api.internal"
+        ],
+        "correct": 2,
+        "explanation": "Declarative modules converge toward a desired state. Notify handlers only on real changes and confirm a second run is clean."
+      },
+      {
+        "prompt": "What is the recommended response after observing syntax OK?",
+        "choices": [
+          "Inspect connection timing, routes and firewall rules before changing DNS",
+          "Notify handlers only on real changes and confirm a second run is clean",
+          "Locate growth, rotate logs and check for deleted open files",
+          "Verify remote access and Python availability on the intended hosts"
+        ],
+        "correct": 1,
+        "explanation": "Declarative modules converge toward a desired state. Notify handlers only on real changes and confirm a second run is clean."
+      },
+      {
+        "prompt": "Which principle explains idempotent configuration?",
+        "choices": [
+          "Declarative modules converge toward a desired state",
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "Name resolution and transport connectivity are independent checks",
+          "The index selects the exact changes included in the next commit"
+        ],
+        "correct": 0,
+        "explanation": "Declarative modules converge toward a desired state. Notify handlers only on real changes and confirm a second run is clean."
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "dayId": 27,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A pull request fails its checks",
+        "choices": [
+          "gh run list",
+          "getent hosts api.internal",
+          "df -h /var",
+          "gh workflow list"
+        ],
+        "correct": 0,
+        "explanation": "Jobs run on isolated runners and dependencies gate deployment. Inspect the first failing step and reproduce it with pinned dependencies."
+      },
+      {
+        "prompt": "What is the recommended response after observing test failed?",
+        "choices": [
+          "Inspect the first failing step and reproduce it with pinned dependencies",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Verify artifact provenance and digest before approval",
+          "Stage the intended file and inspect git diff --cached"
+        ],
+        "correct": 0,
+        "explanation": "Jobs run on isolated runners and dependencies gate deployment. Inspect the first failing step and reproduce it with pinned dependencies."
+      },
+      {
+        "prompt": "Which principle explains github actions jobs?",
+        "choices": [
+          "Jobs run on isolated runners and dependencies gate deployment",
+          "A full filesystem blocks writes even when CPU is idle",
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "The index selects the exact changes included in the next commit"
+        ],
+        "correct": 0,
+        "explanation": "Jobs run on isolated runners and dependencies gate deployment. Inspect the first failing step and reproduce it with pinned dependencies."
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "dayId": 28,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? An operator needs a verified release bundle",
+        "choices": [
+          "gh workflow list",
+          "ls -l deploy.sh",
+          "getent hosts api.internal",
+          "df -h /var"
+        ],
+        "correct": 0,
+        "explanation": "Promoting one tested artifact prevents environment-specific rebuilds. Verify artifact provenance and digest before approval."
+      },
+      {
+        "prompt": "What is the recommended response after observing release active?",
+        "choices": [
+          "Verify artifact provenance and digest before approval",
+          "Locate growth, rotate logs and check for deleted open files",
+          "Stage the intended file and inspect git diff --cached",
+          "Grant only the owner execution and verify the mount permits execution"
+        ],
+        "correct": 0,
+        "explanation": "Promoting one tested artifact prevents environment-specific rebuilds. Verify artifact provenance and digest before approval."
+      },
+      {
+        "prompt": "Which principle explains artifact promotion?",
+        "choices": [
+          "Promoting one tested artifact prevents environment-specific rebuilds",
+          "A full filesystem blocks writes even when CPU is idle",
+          "Jobs run on isolated runners and dependencies gate deployment",
+          "Execution requires the execute bit and traversal rights on parent directories"
+        ],
+        "correct": 0,
+        "explanation": "Promoting one tested artifact prevents environment-specific rebuilds. Verify artifact provenance and digest before approval."
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "dayId": 29,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A build runner has stale dependencies",
+        "choices": [
+          "cat build.log",
+          "cat Jenkinsfile",
+          "getent hosts api.internal",
+          "ls -l deploy.sh"
+        ],
+        "correct": 1,
+        "explanation": "Pipeline as code makes build stages reviewable. Recreate dependencies from the lock file in a clean workspace."
+      },
+      {
+        "prompt": "What is the recommended response after observing stage Test runs npm test?",
+        "choices": [
+          "Locate growth, rotate logs and check for deleted open files",
+          "Recreate dependencies from the lock file in a clean workspace",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Publish the correct report glob and block failed tests"
+        ],
+        "correct": 1,
+        "explanation": "Pipeline as code makes build stages reviewable. Recreate dependencies from the lock file in a clean workspace."
+      },
+      {
+        "prompt": "Which principle explains jenkins pipelines?",
+        "choices": [
+          "Pipeline as code makes build stages reviewable",
+          "Post actions publish diagnostics even when tests fail",
+          "A full filesystem blocks writes even when CPU is idle",
+          "Name resolution and transport connectivity are independent checks"
+        ],
+        "correct": 0,
+        "explanation": "Pipeline as code makes build stages reviewable. Recreate dependencies from the lock file in a clean workspace."
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "dayId": 30,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? The build lacks test evidence",
+        "choices": [
+          "getent hosts api.internal",
+          "cat build.log",
+          "git status --short",
+          "ls -l deploy.sh"
+        ],
+        "correct": 1,
+        "explanation": "Post actions publish diagnostics even when tests fail. Publish the correct report glob and block failed tests."
+      },
+      {
+        "prompt": "What is the recommended response after observing JUnit report missing?",
+        "choices": [
+          "Grant only the owner execution and verify the mount permits execution",
+          "Publish the correct report glob and block failed tests",
+          "Stage the intended file and inspect git diff --cached",
+          "Locate growth, rotate logs and check for deleted open files"
+        ],
+        "correct": 1,
+        "explanation": "Post actions publish diagnostics even when tests fail. Publish the correct report glob and block failed tests."
+      },
+      {
+        "prompt": "Which principle explains jenkins quality gates?",
+        "choices": [
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "Name resolution and transport connectivity are independent checks",
+          "Pipeline as code makes build stages reviewable",
+          "Post actions publish diagnostics even when tests fail"
+        ],
+        "correct": 3,
+        "explanation": "Post actions publish diagnostics even when tests fail. Publish the correct report glob and block failed tests."
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "dayId": 31,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A deployment waits after a successful build",
+        "choices": [
+          "git status --short",
+          "ls -l deploy.sh",
+          "cat deploy.sh",
+          "az pipelines runs list"
+        ],
+        "correct": 3,
+        "explanation": "Environments can enforce approvals outside the pipeline YAML. Review environment checks and use an authorized approver."
+      },
+      {
+        "prompt": "What is the recommended response after observing Run 42 waiting for approval?",
+        "choices": [
+          "Review environment checks and use an authorized approver",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Propagate a failed pipeline stage and handle nonzero exit codes",
+          "Locate growth, rotate logs and check for deleted open files"
+        ],
+        "correct": 0,
+        "explanation": "Environments can enforce approvals outside the pipeline YAML. Review environment checks and use an authorized approver."
+      },
+      {
+        "prompt": "Which principle explains azure devops pipelines?",
+        "choices": [
+          "A pipeline normally reports the final command status",
+          "Name resolution and transport connectivity are independent checks",
+          "The index selects the exact changes included in the next commit",
+          "Environments can enforce approvals outside the pipeline YAML"
+        ],
+        "correct": 3,
+        "explanation": "Environments can enforce approvals outside the pipeline YAML. Review environment checks and use an authorized approver."
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "dayId": 32,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A release cannot find its S3 artifact",
+        "choices": [
+          "getent hosts api.internal",
+          "aws ec2 describe-route-tables",
+          "ls -l deploy.sh",
+          "aws sts get-caller-identity"
+        ],
+        "correct": 3,
+        "explanation": "EC2 supplies virtual machines while S3 stores objects independently. Check the account, prefix and region before changing permissions."
+      },
+      {
+        "prompt": "What is the recommended response after observing Account sandbox?",
+        "choices": [
+          "Inspect connection timing, routes and firewall rules before changing DNS",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Check the S3 gateway endpoint route and endpoint policy",
+          "Check the account, prefix and region before changing permissions"
+        ],
+        "correct": 3,
+        "explanation": "EC2 supplies virtual machines while S3 stores objects independently. Check the account, prefix and region before changing permissions."
+      },
+      {
+        "prompt": "Which principle explains aws compute and storage?",
+        "choices": [
+          "ECS runs tasks and EKS manages Kubernetes while stacks track infrastructure changes",
+          "EC2 supplies virtual machines while S3 stores objects independently",
+          "IAM authorizes API requests while route tables determine network paths",
+          "Execution requires the execute bit and traversal rights on parent directories"
+        ],
+        "correct": 1,
+        "explanation": "EC2 supplies virtual machines while S3 stores objects independently. Check the account, prefix and region before changing permissions."
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "dayId": 33,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A private workload times out reaching S3",
+        "choices": [
+          "ls -l deploy.sh",
+          "getent hosts api.internal",
+          "aws ec2 describe-route-tables",
+          "aws cloudformation describe-stacks"
+        ],
+        "correct": 2,
+        "explanation": "IAM authorizes API requests while route tables determine network paths. Check the S3 gateway endpoint route and endpoint policy."
+      },
+      {
+        "prompt": "What is the recommended response after observing private subnet has local route only?",
+        "choices": [
+          "Check the S3 gateway endpoint route and endpoint policy",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Find the first resource failure and check service events before retrying",
+          "Locate growth, rotate logs and check for deleted open files"
+        ],
+        "correct": 0,
+        "explanation": "IAM authorizes API requests while route tables determine network paths. Check the S3 gateway endpoint route and endpoint policy."
+      },
+      {
+        "prompt": "Which principle explains iam and vpc routing?",
+        "choices": [
+          "ECS runs tasks and EKS manages Kubernetes while stacks track infrastructure changes",
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "EC2 supplies virtual machines while S3 stores objects independently",
+          "IAM authorizes API requests while route tables determine network paths"
+        ],
+        "correct": 3,
+        "explanation": "IAM authorizes API requests while route tables determine network paths. Check the S3 gateway endpoint route and endpoint policy."
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "dayId": 34,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A stack update rolls back",
+        "choices": [
+          "getent hosts api.internal",
+          "aws cloudformation describe-stacks",
+          "ls -l deploy.sh",
+          "df -h /var"
+        ],
+        "correct": 1,
+        "explanation": "ECS runs tasks and EKS manages Kubernetes while stacks track infrastructure changes. Find the first resource failure and check service events before retrying."
+      },
+      {
+        "prompt": "What is the recommended response after observing UPDATE_ROLLBACK_COMPLETE?",
+        "choices": [
+          "Check the S3 gateway endpoint route and endpoint policy",
+          "Locate growth, rotate logs and check for deleted open files",
+          "Check the account, prefix and region before changing permissions",
+          "Find the first resource failure and check service events before retrying"
+        ],
+        "correct": 3,
+        "explanation": "ECS runs tasks and EKS manages Kubernetes while stacks track infrastructure changes. Find the first resource failure and check service events before retrying."
+      },
+      {
+        "prompt": "Which principle explains ecs, eks and cloudformation?",
+        "choices": [
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "EC2 supplies virtual machines while S3 stores objects independently",
+          "A full filesystem blocks writes even when CPU is idle",
+          "ECS runs tasks and EKS manages Kubernetes while stacks track infrastructure changes"
+        ],
+        "correct": 3,
+        "explanation": "ECS runs tasks and EKS manages Kubernetes while stacks track infrastructure changes. Find the first resource failure and check service events before retrying."
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "dayId": 35,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A VM operator receives AuthorizationFailed",
+        "choices": [
+          "ls -l deploy.sh",
+          "az account show",
+          "df -h /var",
+          "getent hosts api.internal"
+        ],
+        "correct": 1,
+        "explanation": "Entra ID authenticates identities and role assignments authorize resource actions. Check principal, scope and role before requesting least privilege."
+      },
+      {
+        "prompt": "What is the recommended response after observing Subscription lab?",
+        "choices": [
+          "Review generated resources and pricing without creating a cluster",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Stage the intended file and inspect git diff --cached",
+          "Check principal, scope and role before requesting least privilege"
+        ],
+        "correct": 3,
+        "explanation": "Entra ID authenticates identities and role assignments authorize resource actions. Check principal, scope and role before requesting least privilege."
+      },
+      {
+        "prompt": "Which principle explains azure identity and networking?",
+        "choices": [
+          "Bicep compiles to ARM templates and resource groups organize lifecycle",
+          "Name resolution and transport connectivity are independent checks",
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "Entra ID authenticates identities and role assignments authorize resource actions"
+        ],
+        "correct": 3,
+        "explanation": "Entra ID authenticates identities and role assignments authorize resource actions. Check principal, scope and role before requesting least privilege."
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "dayId": 36,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A proposed cluster may exceed the training budget",
+        "choices": [
+          "az group list",
+          "git status --short",
+          "getent hosts api.internal",
+          "az account show"
+        ],
+        "correct": 0,
+        "explanation": "Bicep compiles to ARM templates and resource groups organize lifecycle. Review generated resources and pricing without creating a cluster."
+      },
+      {
+        "prompt": "What is the recommended response after observing rg-lab?",
+        "choices": [
+          "Review generated resources and pricing without creating a cluster",
+          "Check principal, scope and role before requesting least privilege",
+          "Locate growth, rotate logs and check for deleted open files",
+          "Inspect connection timing, routes and firewall rules before changing DNS"
+        ],
+        "correct": 0,
+        "explanation": "Bicep compiles to ARM templates and resource groups organize lifecycle. Review generated resources and pricing without creating a cluster."
+      },
+      {
+        "prompt": "Which principle explains aks, bicep and cost controls?",
+        "choices": [
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "Bicep compiles to ARM templates and resource groups organize lifecycle",
+          "Entra ID authenticates identities and role assignments authorize resource actions",
+          "The index selects the exact changes included in the next commit"
+        ],
+        "correct": 1,
+        "explanation": "Bicep compiles to ARM templates and resource groups organize lifecycle. Review generated resources and pricing without creating a cluster."
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "dayId": 37,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A dashboard shows a gap despite valid configuration",
+        "choices": [
+          "promtool check config prometheus.yml",
+          "ls -l deploy.sh",
+          "git status --short",
+          "cat deploy.sh"
+        ],
+        "correct": 0,
+        "explanation": "Prometheus scrapes metrics, Grafana queries them and ELK indexes logs. Inspect scrape health, dashboard time range and matching log timestamps."
+      },
+      {
+        "prompt": "What is the recommended response after observing SUCCESS?",
+        "choices": [
+          "Grant only the owner execution and verify the mount permits execution",
+          "Propagate a failed pipeline stage and handle nonzero exit codes",
+          "Inspect scrape health, dashboard time range and matching log timestamps",
+          "Inspect connection timing, routes and firewall rules before changing DNS"
+        ],
+        "correct": 2,
+        "explanation": "Prometheus scrapes metrics, Grafana queries them and ELK indexes logs. Inspect scrape health, dashboard time range and matching log timestamps."
+      },
+      {
+        "prompt": "Which principle explains metrics, dashboards and logs?",
+        "choices": [
+          "The index selects the exact changes included in the next commit",
+          "Prometheus scrapes metrics, Grafana queries them and ELK indexes logs",
+          "Name resolution and transport connectivity are independent checks",
+          "Execution requires the execute bit and traversal rights on parent directories"
+        ],
+        "correct": 1,
+        "explanation": "Prometheus scrapes metrics, Grafana queries them and ELK indexes logs. Inspect scrape health, dashboard time range and matching log timestamps."
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "dayId": 38,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? A pipeline receives a secret access denial",
+        "choices": [
+          "df -h /var",
+          "vault status",
+          "ls -l deploy.sh",
+          "cat deploy.sh"
+        ],
+        "correct": 1,
+        "explanation": "Short-lived credentials reduce exposure and policies restrict secret paths. Check the assigned policy, mount version and token lifetime without printing secrets."
+      },
+      {
+        "prompt": "What is the recommended response after observing sealed false?",
+        "choices": [
+          "Stage the intended file and inspect git diff --cached",
+          "Check the assigned policy, mount version and token lifetime without printing secrets",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Inspect connection timing, routes and firewall rules before changing DNS"
+        ],
+        "correct": 1,
+        "explanation": "Short-lived credentials reduce exposure and policies restrict secret paths. Check the assigned policy, mount version and token lifetime without printing secrets."
+      },
+      {
+        "prompt": "Which principle explains vault and devsecops?",
+        "choices": [
+          "Execution requires the execute bit and traversal rights on parent directories",
+          "Name resolution and transport connectivity are independent checks",
+          "Short-lived credentials reduce exposure and policies restrict secret paths",
+          "The index selects the exact changes included in the next commit"
+        ],
+        "correct": 2,
+        "explanation": "Short-lived credentials reduce exposure and policies restrict secret paths. Check the assigned policy, mount version and token lifetime without printing secrets."
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "dayId": 39,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? Reviewers require evidence before deployment",
+        "choices": [
+          "terraform version",
+          "terraform state list",
+          "df -h /var",
+          "terraform fmt -check"
+        ],
+        "correct": 3,
+        "explanation": "A release needs reproducible infrastructure and a tested rollback path. Document the plan, artifact digest, smoke test and recovery procedure."
+      },
+      {
+        "prompt": "What is the recommended response after observing clean?",
+        "choices": [
+          "Review drift before choosing to reconcile code or restore configuration",
+          "Document the plan, artifact digest, smoke test and recovery procedure",
+          "Grant only the owner execution and verify the mount permits execution",
+          "Inspect replacement actions and protect saved plans as sensitive artifacts"
+        ],
+        "correct": 1,
+        "explanation": "A release needs reproducible infrastructure and a tested rollback path. Document the plan, artifact digest, smoke test and recovery procedure."
+      },
+      {
+        "prompt": "Which principle explains capstone delivery review?",
+        "choices": [
+          "A full filesystem blocks writes even when CPU is idle",
+          "A release needs reproducible infrastructure and a tested rollback path",
+          "Initialization installs providers and configures the backend",
+          "State maps resource addresses to real objects and requires exclusive writes"
+        ],
+        "correct": 1,
+        "explanation": "A release needs reproducible infrastructure and a tested rollback path. Document the plan, artifact digest, smoke test and recovery procedure."
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "dayId": 40,
+    "items": [
+      {
+        "prompt": "Which first check matches this incident? Checkout errors spike immediately after release",
+        "choices": [
+          "kubectl rollout status deployment/api",
+          "kubectl get endpoints api",
+          "kubectl get pod web",
+          "kubectl get deployments"
+        ],
+        "correct": 3,
+        "explanation": "Good incident responses separate impact, mitigation and root cause. Correlate the release with errors, mitigate safely and verify recovery with user metrics."
+      },
+      {
+        "prompt": "What is the recommended response after observing api 1/3 ready?",
+        "choices": [
+          "Correlate the release with errors, mitigate safely and verify recovery with user metrics",
+          "Inspect scheduling events and adjust requests or available capacity",
+          "Restore a known good revision after checking database compatibility",
+          "Align selectors with pod labels and check readiness"
+        ],
+        "correct": 0,
+        "explanation": "Good incident responses separate impact, mitigation and root cause. Correlate the release with errors, mitigate safely and verify recovery with user metrics."
+      },
+      {
+        "prompt": "Which principle explains incident interview rehearsal?",
+        "choices": [
+          "A rolling update keeps old replicas until replacements become ready",
+          "Readiness removes traffic while liveness can restart the container",
+          "Good incident responses separate impact, mitigation and root cause",
+          "The scheduler matches resource requests against allocatable capacity"
+        ],
+        "correct": 2,
+        "explanation": "Good incident responses separate impact, mitigation and root cause. Correlate the release with errors, mitigate safely and verify recovery with user metrics."
+      }
+    ]
+  }
+]

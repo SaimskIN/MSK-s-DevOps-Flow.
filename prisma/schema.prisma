@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                     Int                  @id @default(autoincrement())
+  name                   String
+  email                  String               @unique
+  passwordHash           String
+  target                 String
+  start                  DateTime             @default(now())
+  version                Int                  @default(0)
+  passwordresettokenRows PasswordResetToken[]
+  checkpointRows         Checkpoint[]
+  labattemptRows         LabAttempt[]
+  quizattemptRows        QuizAttempt[]
+  interviewsessionRows   InterviewSession[]
+  flashcardreviewRows    FlashcardReview[]
+  capstoneprogressRows   CapstoneProgress[]
+}
+
+model PasswordResetToken {
+  id      Int      @id @default(autoincrement())
+  userId  Int
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  digest  String   @unique
+  expires DateTime
+}
+
+model Tool {
+  id            Int         @id @default(autoincrement())
+  name          String
+  body          String
+  commands      Json
+  terms         Json
+  dayRows       Day[]
+  questionRows  Question[]
+  flashcardRows Flashcard[]
+}
+
+model Day {
+  id             Int          @id @default(autoincrement())
+  phase          String
+  title          String
+  toolId         Int
+  tool           Tool         @relation(fields: [toolId], references: [id], onDelete: Cascade)
+  objectives     Json
+  reading        String
+  checkpointRows Checkpoint[]
+}
+
+model Checkpoint {
+  id     Int      @id @default(autoincrement())
+  userId Int
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dayId  Int
+  day    Day      @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  at     DateTime @default(now())
+
+  @@unique([userId, dayId])
+}
+
+model Lab {
+  id             Int          @id @default(autoincrement())
+  dayId          Int          @unique
+  scenario       String
+  initial        Json
+  steps          Json
+  guide          String
+  labattemptRows LabAttempt[]
+}
+
+model LabAttempt {
+  id       Int      @id @default(autoincrement())
+  userId   Int
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  labId    Int
+  lab      Lab      @relation(fields: [labId], references: [id], onDelete: Cascade)
+  commands Json
+  passed   Boolean
+  at       DateTime @default(now())
+}
+
+model Quiz {
+  id              Int           @id @default(autoincrement())
+  dayId           Int           @unique
+  items           Json
+  quizattemptRows QuizAttempt[]
+}
+
+model QuizAttempt {
+  id     Int      @id @default(autoincrement())
+  userId Int
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quizId Int
+  quiz   Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  score  Int
+  passed Boolean
+  at     DateTime @default(now())
+}
+
+model Question {
+  id                  Int               @id @default(autoincrement())
+  toolId              Int
+  tool                Tool              @relation(fields: [toolId], references: [id], onDelete: Cascade)
+  level               String
+  type                String
+  prompt              String
+  answer              String
+  keyPoints           Json
+  mistakes            String
+  interviewanswerRows InterviewAnswer[]
+}
+
+model InterviewSession {
+  id                  Int               @id @default(autoincrement())
+  userId              Int
+  user                User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scope               String
+  ids                 Json
+  started             DateTime          @default(now())
+  current             DateTime          @default(now())
+  finished            DateTime?
+  interviewanswerRows InterviewAnswer[]
+}
+
+model InterviewAnswer {
+  id         Int              @id @default(autoincrement())
+  sessionId  Int
+  session    InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  questionId Int
+  question   Question         @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  response   String
+  score      Int
+  missing    Json
+
+  @@unique([sessionId, questionId])
+}
+
+model Flashcard {
+  id                  Int               @id @default(autoincrement())
+  toolId              Int
+  tool                Tool              @relation(fields: [toolId], references: [id], onDelete: Cascade)
+  front               String
+  back                String
+  flashcardreviewRows FlashcardReview[]
+}
+
+model FlashcardReview {
+  id       Int       @id @default(autoincrement())
+  userId   Int
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cardId   Int
+  card     Flashcard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  grade    String
+  interval Int
+  due      DateTime
+  at       DateTime  @default(now())
+}
+
+model CapstoneProject {
+  id                   Int                @id @default(autoincrement())
+  title                String
+  steps                Json
+  capstoneprogressRows CapstoneProgress[]
+}
+
+model CapstoneProgress {
+  id        Int             @id @default(autoincrement())
+  userId    Int
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId Int
+  project   CapstoneProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  done      Json
+
+  @@unique([userId, projectId])
+}

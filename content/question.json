@@ -1,0 +1,1135 @@
+[
+  {
+    "id": 1,
+    "toolId": 1,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Inode and PID in Linux. What does each do?",
+    "answer": "Inode \u2014 Filesystem record for metadata. PID \u2014 Process identifier",
+    "keyPoints": [
+      "filesystem record for metadata",
+      "process identifier"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 2,
+    "toolId": 1,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "Permission denied when launching the release script. What evidence and action would you use?",
+    "answer": "Run ls -l deploy.sh. Grant only the owner execution and verify the mount permits execution. Use chmod u+x deploy.sh where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "ls -l deploy.sh",
+      "chmod u+x deploy.sh",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 3,
+    "toolId": 1,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "Permission denied when launching the release script. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use ls -l deploy.sh to collect evidence. Grant only the owner execution and verify the mount permits execution. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "ls -l deploy.sh",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 4,
+    "toolId": 1,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a resilient Linux web host. Explain controls and trade-offs.",
+    "answer": "Run as a dedicated user and set systemd restart limits. Monitor disk usage and ship logs off-host.",
+    "keyPoints": [
+      "dedicated user|service account",
+      "systemd",
+      "disk|filesystem",
+      "logs|logging"
+    ],
+    "mistakes": "Restart loops without rate limits"
+  },
+  {
+    "id": 5,
+    "toolId": 2,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Index and HEAD in Git. What does each do?",
+    "answer": "Index \u2014 Staged snapshot. HEAD \u2014 Current checkout",
+    "keyPoints": [
+      "staged snapshot",
+      "current checkout"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 6,
+    "toolId": 2,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A fix is missing from the staged diff. What evidence and action would you use?",
+    "answer": "Run git status --short. Stage the intended file and inspect git diff --cached. Use git add app.py where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "git status --short",
+      "git add app.py",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 7,
+    "toolId": 2,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A fix is missing from the staged diff. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use git status --short to collect evidence. Stage the intended file and inspect git diff --cached. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "git status --short",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 8,
+    "toolId": 2,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a release workflow for several teams. Explain controls and trade-offs.",
+    "answer": "Use short-lived branches, protected main and mandatory review. Run CI and tag the tested commit. Revert faulty changes.",
+    "keyPoints": [
+      "branches|branch",
+      "review",
+      "CI|tests",
+      "tag",
+      "revert"
+    ],
+    "mistakes": "Force-pushing shared history"
+  },
+  {
+    "id": 9,
+    "toolId": 3,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Exit code and Pipe in Bash. What does each do?",
+    "answer": "Exit code \u2014 Zero usually indicates success. Pipe \u2014 Connect stdout to stdin",
+    "keyPoints": [
+      "zero usually indicates success",
+      "connect stdout to stdin"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 10,
+    "toolId": 3,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A failed build reports success. What evidence and action would you use?",
+    "answer": "Run cat deploy.sh. Propagate a failed pipeline stage and handle nonzero exit codes. Use set -o pipefail where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "cat deploy.sh",
+      "set -o pipefail",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 11,
+    "toolId": 3,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A failed build reports success. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use cat deploy.sh to collect evidence. Propagate a failed pipeline stage and handle nonzero exit codes. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "cat deploy.sh",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 12,
+    "toolId": 3,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a safe shell deployment wrapper. Explain controls and trade-offs.",
+    "answer": "Use pipefail and explicit error handling. Quote variables, trap cleanup and use a lock to prevent concurrent changes.",
+    "keyPoints": [
+      "pipefail",
+      "quote|quoting",
+      "trap|cleanup",
+      "lock|flock"
+    ],
+    "mistakes": "Assuming set -e handles every failure"
+  },
+  {
+    "id": 13,
+    "toolId": 4,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain venv and Exception in Python. What does each do?",
+    "answer": "venv \u2014 Isolated environment. Exception \u2014 Error propagated to a handler",
+    "keyPoints": [
+      "isolated environment",
+      "error propagated to a handler"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 14,
+    "toolId": 4,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A scheduled inventory job cannot import requests. What evidence and action would you use?",
+    "answer": "Run python -m pip check. Use the same virtual environment for installation and execution. Use python -m pip install -r requirements.txt where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "python -m pip check",
+      "python -m pip install -r requirements.txt",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 15,
+    "toolId": 4,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A scheduled inventory job cannot import requests. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use python -m pip check to collect evidence. Use the same virtual environment for installation and execution. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "python -m pip check",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 16,
+    "toolId": 4,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a reliable Python API collector. Explain controls and trade-offs.",
+    "answer": "Set a timeout, retry transient errors with backoff, handle pagination and persist a checkpoint for restarts.",
+    "keyPoints": [
+      "timeout|timeouts",
+      "retry|retries",
+      "backoff",
+      "pagination",
+      "checkpoint"
+    ],
+    "mistakes": "Retrying permanent validation errors"
+  },
+  {
+    "id": 17,
+    "toolId": 5,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Image and Container in Docker. What does each do?",
+    "answer": "Image \u2014 Immutable filesystem and metadata. Container \u2014 Runtime instance of an image",
+    "keyPoints": [
+      "immutable filesystem and metadata",
+      "runtime instance of an image"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 18,
+    "toolId": 5,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A new site has no tagged build. What evidence and action would you use?",
+    "answer": "Run cat Dockerfile. Build from a small context and identify the artifact with a unique tag. Use docker build -t web:v1 . where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "cat Dockerfile",
+      "docker build -t web:v1 .",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 19,
+    "toolId": 5,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A new site has no tagged build. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use cat Dockerfile to collect evidence. Build from a small context and identify the artifact with a unique tag. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "cat Dockerfile",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 20,
+    "toolId": 5,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a secure container build. Explain controls and trade-offs.",
+    "answer": "Use a multi-stage build, pin the base digest, scan dependencies and use a non-root user. Keep secrets outside layers.",
+    "keyPoints": [
+      "multi-stage|multistage",
+      "digest",
+      "scan|scanning",
+      "non-root",
+      "secrets"
+    ],
+    "mistakes": "Deleting a credential in a later layer"
+  },
+  {
+    "id": 21,
+    "toolId": 6,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Service and Network in Docker Compose. What does each do?",
+    "answer": "Service \u2014 Container definition. Network \u2014 Connectivity boundary",
+    "keyPoints": [
+      "container definition",
+      "connectivity boundary"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 22,
+    "toolId": 6,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "API cannot reach the database service. What evidence and action would you use?",
+    "answer": "Run docker compose config. Use the service name and internal port for container traffic. Use docker compose exec api getent hosts db where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "docker compose config",
+      "docker compose exec api getent hosts db",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 23,
+    "toolId": 6,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "API cannot reach the database service. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use docker compose config to collect evidence. Use the service name and internal port for container traffic. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "docker compose config",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 24,
+    "toolId": 6,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a reproducible local database stack. Explain controls and trade-offs.",
+    "answer": "Use a named volume for data, a healthcheck before startup, service names for DNS and a private network.",
+    "keyPoints": [
+      "volume",
+      "healthcheck|health check",
+      "DNS|service name",
+      "network"
+    ],
+    "mistakes": "Publishing the database unnecessarily"
+  },
+  {
+    "id": 25,
+    "toolId": 7,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Pod and Deployment in Kubernetes. What does each do?",
+    "answer": "Pod \u2014 Smallest schedulable workload. Deployment \u2014 Replica rollout controller",
+    "keyPoints": [
+      "smallest schedulable workload",
+      "replica rollout controller"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 26,
+    "toolId": 7,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A new pod remains unscheduled. What evidence and action would you use?",
+    "answer": "Run kubectl get pods. Inspect scheduling events and adjust requests or available capacity. Use kubectl describe pod api-7 where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "kubectl get pods",
+      "kubectl describe pod api-7",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 27,
+    "toolId": 7,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A new pod remains unscheduled. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use kubectl get pods to collect evidence. Inspect scheduling events and adjust requests or available capacity. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "kubectl get pods",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 28,
+    "toolId": 7,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a highly available Kubernetes service. Explain controls and trade-offs.",
+    "answer": "Spread replicas across zones, set readiness probes and resource requests, then use a disruption budget and HPA. Validate under load.",
+    "keyPoints": [
+      "replicas",
+      "zones|topology",
+      "readiness",
+      "requests",
+      "disruption budget|PDB",
+      "HPA|autoscaling"
+    ],
+    "mistakes": "Relying on a single node"
+  },
+  {
+    "id": 29,
+    "toolId": 8,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Chart and Release in Helm. What does each do?",
+    "answer": "Chart \u2014 Template package. Release \u2014 Installed chart instance",
+    "keyPoints": [
+      "template package",
+      "installed chart instance"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 30,
+    "toolId": 8,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "Release validation fails before deployment. What evidence and action would you use?",
+    "answer": "Run helm lint chart. Render overrides locally and review generated manifests. Use helm template api chart --set image.tag=v2 where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "helm lint chart",
+      "helm template api chart --set image.tag=v2",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 31,
+    "toolId": 8,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "Release validation fails before deployment. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use helm lint chart to collect evidence. Render overrides locally and review generated manifests. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "helm lint chart",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 32,
+    "toolId": 8,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a chart release process across environments. Explain controls and trade-offs.",
+    "answer": "Version the chart, maintain separate values, render manifests for review and test a rollback in staging.",
+    "keyPoints": [
+      "version",
+      "values",
+      "render|template",
+      "rollback"
+    ],
+    "mistakes": "Embedding production secrets in values"
+  },
+  {
+    "id": 33,
+    "toolId": 9,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Provider and State in Terraform. What does each do?",
+    "answer": "Provider \u2014 Resource API plugin. State \u2014 Address to object mapping",
+    "keyPoints": [
+      "resource api plugin",
+      "address to object mapping"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 34,
+    "toolId": 9,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A clean runner lacks provider plugins. What evidence and action would you use?",
+    "answer": "Run terraform version. Commit the dependency lock file and review provider changes. Use terraform init where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "terraform version",
+      "terraform init",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 35,
+    "toolId": 9,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A clean runner lacks provider plugins. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use terraform version to collect evidence. Commit the dependency lock file and review provider changes. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "terraform version",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 36,
+    "toolId": 9,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a shared Terraform workflow. Explain controls and trade-offs.",
+    "answer": "Separate state by environment. Enable locking and encryption, review the saved plan and restrict apply permissions.",
+    "keyPoints": [
+      "state",
+      "locking|lock",
+      "encryption|encrypted",
+      "plan",
+      "permissions|access"
+    ],
+    "mistakes": "Sharing unrestricted state files"
+  },
+  {
+    "id": 37,
+    "toolId": 10,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Playbook and Handler in Ansible. What does each do?",
+    "answer": "Playbook \u2014 Ordered plays. Handler \u2014 Task triggered by a change",
+    "keyPoints": [
+      "ordered plays",
+      "task triggered by a change"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 38,
+    "toolId": 10,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "The operator cannot confirm web host connectivity. What evidence and action would you use?",
+    "answer": "Run ansible-inventory --graph. Verify remote access and Python availability on the intended hosts. Use ansible web -m ping where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "ansible-inventory --graph",
+      "ansible web -m ping",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 39,
+    "toolId": 10,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "The operator cannot confirm web host connectivity. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use ansible-inventory --graph to collect evidence. Verify remote access and Python availability on the intended hosts. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "ansible-inventory --graph",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 40,
+    "toolId": 10,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a rolling configuration change. Explain controls and trade-offs.",
+    "answer": "Group hosts by inventory, use serial batches with a health check, notify handlers on changes and stop on errors.",
+    "keyPoints": [
+      "inventory",
+      "serial|batches",
+      "health check|probe",
+      "handlers|handler"
+    ],
+    "mistakes": "Changing the whole fleet simultaneously"
+  },
+  {
+    "id": 41,
+    "toolId": 11,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Runner and Artifact in GitHub Actions. What does each do?",
+    "answer": "Runner \u2014 Job execution host. Artifact \u2014 Stored job output",
+    "keyPoints": [
+      "job execution host",
+      "stored job output"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 42,
+    "toolId": 11,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A pull request fails its checks. What evidence and action would you use?",
+    "answer": "Run gh run list. Inspect the first failing step and reproduce it with pinned dependencies. Use gh run view --log-failed where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "gh run list",
+      "gh run view --log-failed",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 43,
+    "toolId": 11,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A pull request fails its checks. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use gh run list to collect evidence. Inspect the first failing step and reproduce it with pinned dependencies. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "gh run list",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 44,
+    "toolId": 11,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a secure GitHub deployment workflow. Explain controls and trade-offs.",
+    "answer": "Restrict permissions, pin actions by commit SHA, use OIDC for short-lived credentials and require environment approval.",
+    "keyPoints": [
+      "permissions",
+      "SHA",
+      "OIDC|federation",
+      "approval|review"
+    ],
+    "mistakes": "Long-lived cloud keys"
+  },
+  {
+    "id": 45,
+    "toolId": 12,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Agent and Jenkinsfile in Jenkins. What does each do?",
+    "answer": "Agent \u2014 Worker executing steps. Jenkinsfile \u2014 Versioned pipeline definition",
+    "keyPoints": [
+      "worker executing steps",
+      "versioned pipeline definition"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 46,
+    "toolId": 12,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A build runner has stale dependencies. What evidence and action would you use?",
+    "answer": "Run cat Jenkinsfile. Recreate dependencies from the lock file in a clean workspace. Use npm ci where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "cat Jenkinsfile",
+      "npm ci",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 47,
+    "toolId": 12,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A build runner has stale dependencies. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use cat Jenkinsfile to collect evidence. Recreate dependencies from the lock file in a clean workspace. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "cat Jenkinsfile",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 48,
+    "toolId": 12,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a scalable Jenkins installation. Explain controls and trade-offs.",
+    "answer": "Separate controller and agents. Use ephemeral workers, bind credentials only during use and test backup restoration.",
+    "keyPoints": [
+      "controller",
+      "agents|workers",
+      "ephemeral",
+      "credentials",
+      "backup|restore"
+    ],
+    "mistakes": "Running untrusted builds on the controller"
+  },
+  {
+    "id": 49,
+    "toolId": 13,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Stage and Environment in Azure DevOps Pipelines. What does each do?",
+    "answer": "Stage \u2014 Pipeline execution boundary. Environment \u2014 Deployment target with checks",
+    "keyPoints": [
+      "pipeline execution boundary",
+      "deployment target with checks"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 50,
+    "toolId": 13,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A deployment waits after a successful build. What evidence and action would you use?",
+    "answer": "Run az pipelines runs list. Review environment checks and use an authorized approver. Use az pipelines runs show --id 42 where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "az pipelines runs list",
+      "az pipelines runs show --id 42",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 51,
+    "toolId": 13,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A deployment waits after a successful build. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use az pipelines runs list to collect evidence. Review environment checks and use an authorized approver. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "az pipelines runs list",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 52,
+    "toolId": 13,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a gated Azure DevOps release. Explain controls and trade-offs.",
+    "answer": "Publish an immutable artifact, configure environment approvals and use a scoped service connection. Promote the same version through stages.",
+    "keyPoints": [
+      "artifact",
+      "approvals|approval",
+      "service connection",
+      "stages|stage"
+    ],
+    "mistakes": "Rebuilding for production"
+  },
+  {
+    "id": 53,
+    "toolId": 14,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain EC2 and S3 in AWS. What does each do?",
+    "answer": "EC2 \u2014 Virtual compute. S3 \u2014 Object storage",
+    "keyPoints": [
+      "virtual compute",
+      "object storage"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 54,
+    "toolId": 14,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A release cannot find its S3 artifact. What evidence and action would you use?",
+    "answer": "Run aws sts get-caller-identity. Check the account, prefix and region before changing permissions. Use aws s3 ls s3://lab-artifacts/ where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "aws sts get-caller-identity",
+      "aws s3 ls s3:||lab-artifacts|",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 55,
+    "toolId": 14,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A release cannot find its S3 artifact. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use aws sts get-caller-identity to collect evidence. Check the account, prefix and region before changing permissions. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "aws sts get-caller-identity",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 56,
+    "toolId": 14,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a fault-tolerant AWS API. Explain controls and trade-offs.",
+    "answer": "Place a load balancer across availability zones, run ECS tasks in private subnets and use an IAM role per workload. Monitor errors and budget.",
+    "keyPoints": [
+      "load balancer|ALB",
+      "availability zones|multi-AZ",
+      "private subnets",
+      "IAM role|task role",
+      "budget"
+    ],
+    "mistakes": "Single-zone placement"
+  },
+  {
+    "id": 57,
+    "toolId": 15,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain VM and Storage in Azure. What does each do?",
+    "answer": "VM \u2014 Virtual machine. Storage \u2014 Blob and file services",
+    "keyPoints": [
+      "virtual machine",
+      "blob and file services"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 58,
+    "toolId": 15,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A VM operator receives AuthorizationFailed. What evidence and action would you use?",
+    "answer": "Run az account show. Check principal, scope and role before requesting least privilege. Use az role assignment list --all where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "az account show",
+      "az role assignment list --all",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 59,
+    "toolId": 15,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A VM operator receives AuthorizationFailed. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use az account show to collect evidence. Check principal, scope and role before requesting least privilege. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "az account show",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 60,
+    "toolId": 15,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design an Azure platform for multiple teams. Explain controls and trade-offs.",
+    "answer": "Use separate resource groups, Entra groups for RBAC, VNet isolation and Bicep templates. Set budgets per subscription.",
+    "keyPoints": [
+      "resource groups",
+      "RBAC",
+      "VNet|network",
+      "Bicep|ARM",
+      "budgets|budget"
+    ],
+    "mistakes": "Subscription-wide Owner access"
+  },
+  {
+    "id": 61,
+    "toolId": 16,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Scrape and PromQL in Prometheus. What does each do?",
+    "answer": "Scrape \u2014 Periodic metric collection. PromQL \u2014 Metric query language",
+    "keyPoints": [
+      "periodic metric collection",
+      "metric query language"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 62,
+    "toolId": 16,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A dashboard shows a gap despite valid configuration. What evidence and action would you use?",
+    "answer": "Run promtool check config prometheus.yml. Inspect scrape health, dashboard time range and matching log timestamps. Use curl localhost:9090/api/v1/targets where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "promtool check config prometheus.yml",
+      "curl localhost:9090/api/v1/targets",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 63,
+    "toolId": 16,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A dashboard shows a gap despite valid configuration. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use promtool check config prometheus.yml to collect evidence. Inspect scrape health, dashboard time range and matching log timestamps. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "promtool check config prometheus.yml",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 64,
+    "toolId": 16,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a scalable metrics strategy. Explain controls and trade-offs.",
+    "answer": "Define an SLO, limit label cardinality, configure recording rules and route alerts through Alertmanager.",
+    "keyPoints": [
+      "SLO",
+      "cardinality",
+      "recording rules",
+      "Alertmanager"
+    ],
+    "mistakes": "Using request IDs as labels"
+  },
+  {
+    "id": 65,
+    "toolId": 17,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Panel and Data source in Grafana. What does each do?",
+    "answer": "Panel \u2014 Individual visualization. Data source \u2014 Backend query connection",
+    "keyPoints": [
+      "individual visualization",
+      "backend query connection"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 66,
+    "toolId": 17,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A dashboard is blank. What evidence and action would you use?",
+    "answer": "Run curl localhost:3000/api/health. Check the time range and data source. Use grafana cli plugins ls where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "curl localhost:3000/api/health",
+      "grafana cli plugins ls",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 67,
+    "toolId": 17,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A dashboard is blank. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use curl localhost:3000/api/health to collect evidence. Check the time range and data source. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "curl localhost:3000/api/health",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 68,
+    "toolId": 17,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design an on-call dashboard. Explain controls and trade-offs.",
+    "answer": "Show request rate, errors and latency. Provision data sources, add links to logs and annotate deployments.",
+    "keyPoints": [
+      "rate|traffic",
+      "errors|error",
+      "latency",
+      "logs",
+      "deployments|releases"
+    ],
+    "mistakes": "Mixing environments in one aggregate"
+  },
+  {
+    "id": 69,
+    "toolId": 18,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Elasticsearch and Logstash in ELK Stack. What does each do?",
+    "answer": "Elasticsearch \u2014 Search index. Logstash \u2014 Event processing pipeline",
+    "keyPoints": [
+      "search index",
+      "event processing pipeline"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 70,
+    "toolId": 18,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "Search is slow. What evidence and action would you use?",
+    "answer": "Run curl localhost:9200/_cluster/health. Check shard allocation and retention. Use curl localhost:9200/_cat/indices where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "curl localhost:9200/_cluster/health",
+      "curl localhost:9200/_cat/indices",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 71,
+    "toolId": 18,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "Search is slow. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use curl localhost:9200/_cluster/health to collect evidence. Check shard allocation and retention. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "curl localhost:9200/_cluster/health",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 72,
+    "toolId": 18,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a centralized log platform. Explain controls and trade-offs.",
+    "answer": "Parse structured events in Logstash, redact credentials, index in Elasticsearch with retention limits and search by trace ID in Kibana.",
+    "keyPoints": [
+      "Logstash",
+      "redact|mask",
+      "Elasticsearch",
+      "retention",
+      "Kibana"
+    ],
+    "mistakes": "Indexing sensitive payloads"
+  },
+  {
+    "id": 73,
+    "toolId": 19,
+    "level": "junior",
+    "type": "Conceptual",
+    "prompt": "Explain Lease and Policy in Vault. What does each do?",
+    "answer": "Lease \u2014 Time-bound secret grant. Policy \u2014 Path capability rules",
+    "keyPoints": [
+      "time-bound secret grant",
+      "path capability rules"
+    ],
+    "mistakes": "Giving names without describing responsibilities."
+  },
+  {
+    "id": 74,
+    "toolId": 19,
+    "level": "mid",
+    "type": "Troubleshooting",
+    "prompt": "A pipeline receives a secret access denial. What evidence and action would you use?",
+    "answer": "Run vault status. Check the assigned policy, mount version and token lifetime without printing secrets. Use vault token capabilities secret/data/app where appropriate. Verify recovery against baseline.",
+    "keyPoints": [
+      "vault status",
+      "vault token capabilities secret/data/app",
+      "verify|confirm|check",
+      "baseline|recovery|healthy"
+    ],
+    "mistakes": "Changing production before collecting evidence."
+  },
+  {
+    "id": 75,
+    "toolId": 19,
+    "level": "senior",
+    "type": "Scenario",
+    "prompt": "A pipeline receives a secret access denial. Production is down after a change. How do you lead recovery?",
+    "answer": "Confirm impact and freeze changes. Use vault status to collect evidence. Check the assigned policy, mount version and token lifetime without printing secrets. Roll back if safe, verify user metrics and communicate status.",
+    "keyPoints": [
+      "impact|scope",
+      "vault status",
+      "roll back|rollback|revert",
+      "metrics|SLI",
+      "communicate|updates|status"
+    ],
+    "mistakes": "Skipping impact assessment or assuming rollback is safe."
+  },
+  {
+    "id": 76,
+    "toolId": 19,
+    "level": "architect",
+    "type": "System design",
+    "prompt": "Design a secrets platform for workloads. Explain controls and trade-offs.",
+    "answer": "Authenticate workload identity, assign a narrow policy, issue short-lived credentials and audit access. Test lease renewal and revocation.",
+    "keyPoints": [
+      "identity",
+      "policy",
+      "short-lived|dynamic",
+      "audit",
+      "revocation|revoke"
+    ],
+    "mistakes": "Sharing a root token"
+  }
+]

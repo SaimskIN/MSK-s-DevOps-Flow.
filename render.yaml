@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: devops-path-api
+    branch: devops-path
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run db && npm run seed
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.22.0"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
